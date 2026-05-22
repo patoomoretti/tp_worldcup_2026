@@ -7,12 +7,12 @@
     <article class="coaching-panel">
       <div class="coaching-panel-title">Panel del Entrenador</div>
 
-      <p><strong>Nombre:</strong> Entrenador de Australia</p>
-      <p><strong>Nacionalidad:</strong> Australia</p>
-      <p><strong>Edad:</strong> --</p>
+      <p><strong>Nombre:</strong> {{ coachName }}</p>
+      <p><strong>Nacionalidad:</strong> {{ coachNationality }}</p>
+      <p><strong>Edad:</strong> {{ coachAge }}</p>
 
       <div class="coach-profile-pill-row">
-        <span class="badge profile-chip-small">BALANCED</span>
+        <span class="badge profile-chip-small">{{ coachProfile }}</span>
       </div>
 
       <div class="coach-profile-summary">
@@ -28,12 +28,12 @@
       <div class="coaching-current-row">
         <div>
           <div class="coaching-current-lbl">Estrategia actual</div>
-          <span class="badge coaching-pill">BALANCED</span>
+          <span class="badge coaching-pill">{{ currentStrategy }}</span>
         </div>
 
         <div>
           <div class="coaching-current-lbl">Formación actual</div>
-          <span class="badge coaching-pill">4-4-2</span>
+          <span class="badge coaching-pill">{{ currentFormation }}</span>
         </div>
       </div>
 
@@ -41,7 +41,7 @@
         <div>
           <label for="strategy">Estrategia</label>
           <select id="strategy" class="coaching-select">
-            <option selected>BALANCED</option>
+            <option>BALANCED</option>
             <option>AGGRESSIVE</option>
             <option>POSSESSION</option>
             <option>COUNTER_ATTACK</option>
@@ -52,7 +52,7 @@
           <label for="formation">Formación</label>
           <select id="formation" class="coaching-select">
             <option>4-3-3</option>
-            <option selected>4-4-2</option>
+            <option>4-4-2</option>
             <option>3-5-2</option>
           </select>
         </div>
@@ -72,10 +72,10 @@
     <article class="coaching-panel">
       <div class="coaching-panel-title">Rating del Equipo</div>
 
-      <p><strong>Ataque:</strong> --</p>
-      <p><strong>Mediocampo:</strong> --</p>
-      <p><strong>Defensa:</strong> --</p>
-      <p><strong>General:</strong> --</p>
+      <p><strong>Ataque:</strong> {{ attackRating }}</p>
+      <p><strong>Mediocampo:</strong> {{ midfieldRating }}</p>
+      <p><strong>Defensa:</strong> {{ defenseRating }}</p>
+      <p><strong>General:</strong> {{ overallRating }}</p>
     </article>
   </div>
 </section>
