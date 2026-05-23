@@ -2,5 +2,76 @@
   <div class="card-header">
     <span class="card-title">Jugar la final</span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <div *ngIf="data">
+
+    <div class="score-teams-matchup">
+      <div class="score-team">
+        <span class="score-team-flag">{{ data.teamFlag }}</span>
+        <strong>{{ data.teamName }}</strong>
+      </div>
+
+      <span class="score-vs">
+        {{ data.score }}
+      </span>
+
+      <div class="score-team">
+        <strong>{{ data.opponentName }}</strong>
+        <span class="score-team-flag">{{ data.opponentFlag }}</span>
+      </div>
+    </div>
+
+    <div class="tactical-list">
+      <div class="tactical-item">
+        <span class="tactical-item-label">Minuto:</span>
+        <span class="tactical-pill tactical-pill-info">
+          {{ data.minute }}
+        </span>
+      </div>
+
+      <div class="tactical-item">
+        <span class="tactical-item-label">Estrategia:</span>
+        <span class="tactical-pill tactical-pill-success">
+          {{ data.teamStrategy }}
+        </span>
+      </div>
+
+      <div class="tactical-item">
+        <span class="tactical-item-label">Formación:</span>
+        <span class="tactical-pill tactical-pill-warning">
+          {{ data.teamFormation }}
+        </span>
+      </div>
+    </div>
+
+    <div class="messages-container">
+      <div
+        class="message"
+        *ngFor="let message of data.messageItems"
+      >
+        <strong>{{ message.minute }}'</strong>
+        {{ message.text }}
+      </div>
+    </div>
+
+    <div class="quick-options-list">
+      <button
+        *ngFor="let option of data.options"
+        class="quick-option-btn quick-option-btn-primary"
+        (click)="play(option.index)"
+        [disabled]="sending"
+      >
+        {{ option.label }}
+      </button>
+    </div>
+
+  </div>
+
+  <div *ngIf="sending">
+    Enviando jugada...
+  </div>
+
+  <div *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
 </section>

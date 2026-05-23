@@ -136,3 +136,30 @@
   border-color: rgba(240, 110, 110, 0.64);
   color: #ffd2d2;
 }
+
+.messages-container {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(120, 132, 164, 0.14);
+  border: 1px solid rgba(136, 151, 189, 0.24);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.action-message {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.error-message {
+  margin-top: 12px;
+  color: #ff9d9d;
+  font-weight: 600;
+}
