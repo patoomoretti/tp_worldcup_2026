@@ -51,7 +51,7 @@ Entre sus responsabilidades se incluyen:
 |---|-----------|---------------|---------|
 | 1 | Joaquin D'Andrea | Cuerpo Técnico y Estrategia | Mi Equipo |
 | 2 | | Rivales Históricos | Mi Equipo |
-| 3 | | Fase de Grupos | El Mundial |
+| 3 | Agostina Morales | Fase de Grupos | El Mundial |
 | 4 |Juan Carlos Quinteros | Camino del Equipo | El Mundial |
 | 5 | | Detalles de Partidos | El Mundial |
 | 6 | Antonio Guerendiain | Estadísticas y Premios | El Mundial |
