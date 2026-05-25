@@ -41,7 +41,7 @@ Entre sus responsabilidades se incluyen:
 - Centralizar consultas técnicas y comunicación con la cátedra.
 - Ayudar a destrabar problemas técnicos dentro del equipo.
 
-**Nombre del Tech Lead:**  [Completar con Nombre]
+**Nombre del Tech Lead: Patricio Moretti**  [Completar con Nombre]
 
 ### Integrantes por funcionalidad
 
@@ -112,7 +112,7 @@ WORLD_CUP_API_BASE_PATH=/worldCup
 
 CORS_ALLOWED_ORIGIN=http://localhost:3101
 
-TEAM_ID=arg          # ID del equipo asignado a este grupo
+TEAM_ID=aus          # ID del equipo asignado a este grupo
 APP_LANG=es          # Idioma de las respuestas de la WorldCupAPI
 ```
 
