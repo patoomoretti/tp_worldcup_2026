@@ -41,7 +41,7 @@ Entre sus responsabilidades se incluyen:
 - Centralizar consultas técnicas y comunicación con la cátedra.
 - Ayudar a destrabar problemas técnicos dentro del equipo.
 
-**Nombre del Tech Lead:**  [Completar con Nombre]
+**Nombre del Tech Lead: Patricio Moretti**
 
 ### Integrantes por funcionalidad
 
@@ -56,7 +56,7 @@ Entre sus responsabilidades se incluyen:
 | 5 | | Detalles de Partidos | El Mundial |
 | 6 | Antonio Guerendiain | Estadísticas y Premios | El Mundial |
 | 7 | | Historial de Mundiales | El Mundial |
-| 8 | | Eventos en Vivo | La Final |
+| 8 | Jezabel Di Franco | Eventos en Vivo | La Final |
 | 9 | Patricio Moretti | Estado del Equipo en la Final | La Final |
 | 10 | Thiago Borro | **Jugar la Final** *(Responsabilidad Grupal)* | La Final |
 
@@ -112,7 +112,7 @@ WORLD_CUP_API_BASE_PATH=/worldCup
 
 CORS_ALLOWED_ORIGIN=http://localhost:3101
 
-TEAM_ID=arg          # ID del equipo asignado a este grupo
+TEAM_ID=aus          # ID del equipo asignado a este grupo
 APP_LANG=es          # Idioma de las respuestas de la WorldCupAPI
 ```
 
