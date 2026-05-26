@@ -1,77 +1,203 @@
 <section class="card">
+
   <div class="card-header">
     <span class="card-title">Jugar la final</span>
   </div>
 
-  <div *ngIf="data">
+  <div class="final-chat-layout">
 
-    <div class="score-teams-matchup">
-      <div class="score-team">
-        <span class="score-team-flag">{{ data.teamFlag }}</span>
-        <strong>{{ data.teamName }}</strong>
+    <!-- PANEL IZQUIERDO -->
+
+    <div class="final-chat-left">
+
+      <div *ngIf="!data && !sending && !errorMessage" class="action-message">
+        La final ya está creada. Presioná el botón para empezar a jugar.
       </div>
 
-      <span class="score-vs">
-        {{ data.score }}
-      </span>
-
-      <div class="score-team">
-        <strong>{{ data.opponentName }}</strong>
-        <span class="score-team-flag">{{ data.opponentFlag }}</span>
+      <div *ngIf="!data && !sending" class="quick-options-list">
+        <button
+          class="quick-option-btn quick-option-btn-primary"
+          (click)="startFinal()"
+        >
+          Comenzar final
+        </button>
       </div>
+
+      <div *ngIf="!data && sending" class="action-message">
+        Cargando final...
+      </div>
+
+      <div *ngIf="data">
+
+        <div class="messages-container">
+
+          <div
+            class="message"
+            *ngFor="let message of data.messageItems"
+          >
+            <strong>{{ message.minute }}'</strong>
+
+            {{ message.text }}
+          </div>
+
+        </div>
+
+        <div
+          class="action-message"
+          *ngIf="data.options && data.options.length > 0 && !data.isFinished"
+        >
+          Elegí una opción:
+        </div>
+
+        <div
+          class="quick-options-list"
+          *ngIf="data.options && data.options.length > 0 && !data.isFinished"
+        >
+
+          <button
+            *ngFor="let option of data.options"
+            class="quick-option-btn quick-option-btn-primary"
+            (click)="play(option.index)"
+            [disabled]="sending"
+          >
+            {{ getOptionLabel(option.label) }}
+          </button>
+
+        </div>
+
+        <div
+          class="action-message"
+          *ngIf="data.isFinished"
+        >
+          Partido finalizado: {{ data.result }}
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="tactical-list">
-      <div class="tactical-item">
-        <span class="tactical-item-label">Minuto:</span>
-        <span class="tactical-pill tactical-pill-info">
-          {{ data.minute }}
-        </span>
+    <!-- PANEL DERECHO -->
+
+    <div class="final-chat-right" *ngIf="data">
+
+      <div class="match-summary-card">
+
+        <h3 class="summary-title">
+          Estado del partido
+        </h3>
+
+        <div class="summary-score">
+          {{ data.teamName }}
+          <strong>{{ data.score }}</strong>
+          {{ data.opponentName }}
+        </div>
+
+        <div class="summary-item">
+          <span>Zona:</span>
+          <strong>{{ data.zone }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Minuto:</span>
+          <strong>{{ data.minute }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Posesión:</span>
+          <strong>{{ data.possession }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Estrategia:</span>
+          <strong>{{ data.teamStrategy }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Formación:</span>
+          <strong>{{ data.teamFormation }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>DT:</span>
+          <strong>{{ data.teamCoachName }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Resultado:</span>
+          <strong>{{ data.result || 'En juego' }}</strong>
+        </div>
+
+        <div class="tactic-section" *ngIf="!data.isFinished">
+          <h4 class="tactic-title">Cambiar estrategia</h4>
+
+          <div class="quick-options-list">
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeStrategy('ATTACK')"
+              [disabled]="sending"
+            >
+              Atacar
+            </button>
+
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeStrategy('BALANCED')"
+              [disabled]="sending"
+            >
+              Equilibrado
+            </button>
+
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeStrategy('DEFENSE')"
+              [disabled]="sending"
+            >
+              Defender
+            </button>
+          </div>
+        </div>
+
+        <div class="tactic-section" *ngIf="!data.isFinished">
+          <h4 class="tactic-title">Cambiar formación</h4>
+
+          <div class="quick-options-list">
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeFormation('4-3-3')"
+              [disabled]="sending"
+            >
+              4-3-3
+            </button>
+
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeFormation('4-4-2')"
+              [disabled]="sending"
+            >
+              4-4-2
+            </button>
+
+            <button
+              class="quick-option-btn quick-option-btn-accent"
+              (click)="changeFormation('5-3-2')"
+              [disabled]="sending"
+            >
+              5-3-2
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="tactical-item">
-        <span class="tactical-item-label">Estrategia:</span>
-        <span class="tactical-pill tactical-pill-success">
-          {{ data.teamStrategy }}
-        </span>
-      </div>
-
-      <div class="tactical-item">
-        <span class="tactical-item-label">Formación:</span>
-        <span class="tactical-pill tactical-pill-warning">
-          {{ data.teamFormation }}
-        </span>
-      </div>
-    </div>
-
-    <div class="messages-container">
-      <div
-        class="message"
-        *ngFor="let message of data.messageItems"
-      >
-        <strong>{{ message.minute }}'</strong>
-        {{ message.text }}
-      </div>
-    </div>
-
-    <div class="quick-options-list">
-      <button
-        *ngFor="let option of data.options"
-        class="quick-option-btn quick-option-btn-primary"
-        (click)="play(option.index)"
-        [disabled]="sending"
-      >
-        {{ option.label }}
-      </button>
     </div>
 
   </div>
 
-  <div *ngIf="sending">
+  <div *ngIf="sending && data" class="action-message">
     Enviando jugada...
   </div>
 
-  <div *ngIf="errorMessage">
+  <div *ngIf="errorMessage" class="error-message">
     {{ errorMessage }}
   </div>
+
 </section>

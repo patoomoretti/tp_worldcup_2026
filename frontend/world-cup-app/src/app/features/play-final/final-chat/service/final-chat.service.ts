@@ -6,12 +6,38 @@ import { environment } from '../../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class FinalChatService {
+  private readonly startUrl = `${environment.coreServiceUrl}/final-match/start`;
+  private readonly playUrl = `${environment.coreServiceUrl}/final-match/play`;
+
   constructor(private http: HttpClient) {}
+
+  startFinal() {
+    return this.http
+      .post<{ data: FinalChatApiResponse }>(this.startUrl, {})
+      .pipe(map((response) => response.data));
+  }
 
   play(selectedOption: number) {
     return this.http
+      .post<{ data: FinalChatApiResponse }>(this.playUrl, { selectedOption })
+      .pipe(map((response) => response.data));
+  }
+
+  changeStrategy(strategy: string) {
+  return this.http
+    .post<{ data: FinalChatApiResponse }>(
+      `${environment.coreServiceUrl}/final-match/strategy`,
+      { strategy },
+    )
+    .pipe(map((response) => response.data));
+  }
+
+  changeFormation(formation: string) {
+    return this.http
       .post<{ data: FinalChatApiResponse }>(
-        `${environment.coreServiceUrl}/worldCupCore/final-match/play`, { selectedOption },)
+        `${environment.coreServiceUrl}/final-match/formation`,
+        { formation },
+      )
       .pipe(map((response) => response.data));
   }
 }
