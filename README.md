@@ -55,7 +55,7 @@ Entre sus responsabilidades se incluyen:
 | 4 |Juan Carlos Quinteros | Camino del Equipo | El Mundial |
 | 5 | | Detalles de Partidos | El Mundial |
 | 6 | Antonio Guerendiain | Estadísticas y Premios | El Mundial |
-| 7 | | Historial de Mundiales | El Mundial |
+| 7 | Leonel Pereyra | Historial de Mundiales | El Mundial |
 | 8 | Jezabel Di Franco | Eventos en Vivo | La Final |
 | 9 | Patricio Moretti | Estado del Equipo en la Final | La Final |
 | 10 | Thiago Borro | **Jugar la Final** *(Responsabilidad Grupal)* | La Final |
