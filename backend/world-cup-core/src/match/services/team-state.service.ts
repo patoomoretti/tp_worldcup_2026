@@ -1,6 +1,19 @@
 import { Injectable } from '@nestjs/common';
+import { WorldCupApiService } from '../../basic/world-cup-api.service';
 
 @Injectable()
 export class TeamStateService {
-  // TODO: Se debe implementar el controlador y el servicio correspondiente.
+
+  constructor(
+    private readonly worldCupApiService: WorldCupApiService,
+  ) {}
+
+  public async getTeamState(): Promise<unknown> {
+
+    return await this.worldCupApiService.get(
+      '/match/current/squad',
+    );
+
+  }
+
 }
