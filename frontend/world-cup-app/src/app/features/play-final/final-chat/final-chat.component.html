@@ -17,8 +17,7 @@
       <div *ngIf="!data && !sending" class="quick-options-list">
         <button
           class="quick-option-btn quick-option-btn-primary"
-          (click)="startFinal()"
-        >
+          (click)="startFinal()">
           Comenzar final
         </button>
       </div>
@@ -33,10 +32,8 @@
 
           <div
             class="message"
-            *ngFor="let message of data.messageItems"
-          >
+            *ngFor="let message of data.messageItems">
             <strong>{{ message.minute }}'</strong>
-
             {{ message.text }}
           </div>
 
@@ -47,55 +44,44 @@
             class="chat-input"
             type="text"
             placeholder="Escribí una acción..."
-            disabled
-          />
-
+            disabled/>
           <button
             class="quick-option-btn quick-option-btn-primary"
-            disabled
-          >
+            disabled>
             Enviar
           </button>
         </div>
         
         <div
           class="action-message"
-          *ngIf="data.options && data.options.length > 0 && !data.isFinished"
-        >
+          *ngIf="data.options && data.options.length > 0 && !data.isFinished">
           Elegí una opción:
         </div>
 
         <div
           class="quick-options-list"
-          *ngIf="data.options && data.options.length > 0 && !data.isFinished"
-        >
-
+          *ngIf="data.options && data.options.length > 0 && !data.isFinished">
           <button
             *ngFor="let option of data.options"
             class="quick-option-btn quick-option-btn-primary"
             (click)="play(option.index)"
-            [disabled]="sending"
-          >
+            [disabled]="sending">
             {{ option.label }}
           </button>
-
         </div>
 
         <div
           class="action-message"
-          *ngIf="data.isFinished"
-        >
+          *ngIf="data.isFinished">
           Partido finalizado: {{ translateResult(data.result) }}
         </div>
 
         <div
           class="quick-options-list"
-          *ngIf="data.isFinished"
-        >
+          *ngIf="data.isFinished">
           <button
             class="quick-option-btn quick-option-btn-primary"
-            (click)="restartFinal()"
-          >
+            (click)="restartFinal()">
             Jugar nueva final
           </button>
         </div>
@@ -212,24 +198,21 @@
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeFormation('4-3-3')"
-              [disabled]="sending"
-            >
+              [disabled]="sending">
               4-3-3
             </button>
 
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeFormation('4-4-2')"
-              [disabled]="sending"
-            >
+              [disabled]="sending">
               4-4-2
             </button>
 
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeFormation('5-3-2')"
-              [disabled]="sending"
-            >
+              [disabled]="sending">
               5-3-2
             </button>
           </div>
