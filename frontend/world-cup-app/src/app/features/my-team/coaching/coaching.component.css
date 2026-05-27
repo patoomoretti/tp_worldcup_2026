@@ -185,8 +185,24 @@
 .coaching-compatibility-status {
   margin-top: 14px;
   min-height: 28px;
+  display: block;
+}
+
+.coaching-compatibility-message {
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+}
+
+.coaching-compatibility-warning {
+  display: block;
+  margin: 4px 0 0 0;
+  max-width: 320px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-muted);
 }
 
 .coaching-status-pill {

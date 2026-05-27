@@ -89,11 +89,13 @@
           <select
             id="strategy"
             class="coaching-select"
-            [value]="viewModel.selectedStrategy"
+            [disabled]="viewModel.savingStrategy"
+            (change)="onStrategyChange($event)"
           >
             <option
               *ngFor="let strategy of viewModel.strategies"
               [value]="strategy.strategy"
+              [selected]="strategy.strategy === viewModel.selectedStrategy"
             >
               {{ strategy.strategy }}
             </option>
@@ -105,19 +107,26 @@
           <select
             id="formation"
             class="coaching-select"
-            [value]="viewModel.selectedFormation"
+            [disabled]="viewModel.savingFormation"
+            (change)="onFormationChange($event)"
           >
             <option
               *ngFor="let formation of viewModel.formations"
               [value]="formation.formation"
+              [selected]="formation.formation === viewModel.selectedFormation"
             >
               {{ formation.formation }}
             </option>
           </select>
         </div>
 
-        <button type="button" class="btn coaching-reset-btn coaching-reset-inline">
-          Restaurar táctica
+        <button
+          type="button"
+          class="btn coaching-reset-btn coaching-reset-inline"
+          [disabled]="viewModel.savingResetDefault"
+          (click)="onResetTactics()"
+        >
+          {{ viewModel.savingResetDefault ? 'Restaurando...' : 'Restaurar táctica' }}
         </button>
       </form>
 
@@ -132,6 +141,13 @@
         >
           {{ viewModel.tacticalStatusLabelKey }}
         </span>
+
+        <p
+          *ngIf="!viewModel.isSelectedFormationCompatible"
+          class="coaching-compatibility-warning"
+        >
+          Puede aplicar penalización en el rating.
+        </p>
       </div>
     </article>
 

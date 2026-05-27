@@ -115,4 +115,18 @@ export class CoachingPageComponent implements OnInit {
       { label: 'General', value: this.viewModel.stats.overall },
     ];
   }
+
+  onStrategyChange(event: Event): void {
+    const strategy = (event.target as HTMLSelectElement).value;
+    this.coachingService.updateStrategy(strategy);
+  }
+
+  onFormationChange(event: Event): void {
+    const formation = (event.target as HTMLSelectElement).value;
+    this.coachingService.updateFormation(formation);
+  }
+
+  onResetTactics(): void {
+    this.coachingService.resetTactics();
+  }
 }
