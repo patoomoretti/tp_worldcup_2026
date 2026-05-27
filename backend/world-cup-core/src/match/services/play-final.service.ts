@@ -4,11 +4,14 @@ import { Injectable } from '@nestjs/common';
 export class PlayFinalService {
 
   async startFinal() {
-    const response = await fetch('http://localhost:5101/worldCup/match/start-final?lang=es', {
+    const response = await fetch('http://localhost:5101/worldCup/match/start-final', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
+      body: JSON.stringify({
+        lang: 'es',
+      }),
     });
 
     const data = await response.json();
@@ -22,13 +25,13 @@ export class PlayFinalService {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ selectedOption }),
+      body: JSON.stringify({
+        selectedOption,
+        lang: 'es',
+      }),
     });
 
     const data = await response.json();
-
-    console.log('Selected option enviada:', selectedOption);
-    console.log('Respuesta API:', JSON.stringify(data, null, 2));
 
     return data;
   }
@@ -39,13 +42,13 @@ export class PlayFinalService {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ strategy }),
+      body: JSON.stringify({
+        strategy,
+        lang: 'es',
+      }),
     });
 
     const data = await response.json();
-
-    console.log('Estrategia enviada:', strategy);
-    console.log('Respuesta estrategia:', JSON.stringify(data, null, 2));
 
     return data;
   }
@@ -56,7 +59,10 @@ export class PlayFinalService {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ formation }),
+      body: JSON.stringify({
+        formation,
+        lang: 'es',
+      }),
     });
 
     const data = await response.json();
