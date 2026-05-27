@@ -208,3 +208,18 @@
 .summary-item:last-child {
   border-bottom: none;
 }
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(136, 151, 189, 0.24);
+  background: rgba(120, 132, 164, 0.14);
+  color: var(--text-primary);
+}

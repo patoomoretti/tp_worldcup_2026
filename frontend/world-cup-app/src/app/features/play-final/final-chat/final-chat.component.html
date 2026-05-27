@@ -10,8 +10,8 @@
 
     <div class="final-chat-left">
 
-      <div *ngIf="!data && !sending && !errorMessage" class="action-message">
-        La final ya está creada. Presioná el botón para empezar a jugar.
+      <div *ngIf="!data && !sending && !errorMessage && !worldCupNotReady" class="action-message">
+        Presioná el botón para comenzar la final.
       </div>
 
       <div *ngIf="!data && !sending" class="quick-options-list">
@@ -42,6 +42,22 @@
 
         </div>
 
+        <div class="chat-input-row" *ngIf="data && !data.isFinished">
+          <input
+            class="chat-input"
+            type="text"
+            placeholder="Escribí una acción..."
+            disabled
+          />
+
+          <button
+            class="quick-option-btn quick-option-btn-primary"
+            disabled
+          >
+            Enviar
+          </button>
+        </div>
+        
         <div
           class="action-message"
           *ngIf="data.options && data.options.length > 0 && !data.isFinished"
@@ -60,7 +76,7 @@
             (click)="play(option.index)"
             [disabled]="sending"
           >
-            {{ getOptionLabel(option.label) }}
+            {{ option.label }}
           </button>
 
         </div>
@@ -69,11 +85,21 @@
           class="action-message"
           *ngIf="data.isFinished"
         >
-          Partido finalizado: {{ data.result }}
+          Partido finalizado: {{ translateResult(data.result) }}
         </div>
 
+        <div
+          class="quick-options-list"
+          *ngIf="data.isFinished"
+        >
+          <button
+            class="quick-option-btn quick-option-btn-primary"
+            (click)="restartFinal()"
+          >
+            Jugar nueva final
+          </button>
+        </div>
       </div>
-
     </div>
 
     <!-- PANEL DERECHO -->
@@ -94,7 +120,7 @@
 
         <div class="summary-item">
           <span>Zona:</span>
-          <strong>{{ data.zone }}</strong>
+          <strong>{{ translateZone(data.zone) }}</strong>
         </div>
 
         <div class="summary-item">
@@ -104,12 +130,12 @@
 
         <div class="summary-item">
           <span>Posesión:</span>
-          <strong>{{ data.possession }}</strong>
+          <strong>{{ translatePossession(data.possession) }}</strong>
         </div>
 
         <div class="summary-item">
           <span>Estrategia:</span>
-          <strong>{{ data.teamStrategy }}</strong>
+          <strong>{{ translateStrategy(data.teamStrategy) }}</strong>
         </div>
 
         <div class="summary-item">
@@ -123,8 +149,33 @@
         </div>
 
         <div class="summary-item">
+          <span>Perfil DT:</span>
+          <strong>{{ translateProfile(data.teamCoachProfile) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>DT rival:</span>
+          <strong>{{ translateProfile(data.opponentCoachName) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Perfil DT rival:</span>
+          <strong>{{ translateProfile(data.opponentCoachProfile) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Estrategia rival:</span>
+          <strong>{{ translateStrategy(data.opponentStrategy) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Formación rival:</span>
+          <strong>{{ translateFormation(data.opponentFormation) }}</strong>
+        </div>
+
+        <div class="summary-item">
           <span>Resultado:</span>
-          <strong>{{ data.result || 'En juego' }}</strong>
+          <strong>{{ translateResult(data.result) }}</strong>
         </div>
 
         <div class="tactic-section" *ngIf="!data.isFinished">
@@ -134,25 +185,22 @@
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeStrategy('ATTACK')"
-              [disabled]="sending"
-            >
-              Atacar
+              [disabled]="sending">
+              Ofensiva
             </button>
 
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeStrategy('BALANCED')"
-              [disabled]="sending"
-            >
+              [disabled]="sending">
               Equilibrado
             </button>
 
             <button
               class="quick-option-btn quick-option-btn-accent"
               (click)="changeStrategy('DEFENSE')"
-              [disabled]="sending"
-            >
-              Defender
+              [disabled]="sending">
+              Defensiva
             </button>
           </div>
         </div>

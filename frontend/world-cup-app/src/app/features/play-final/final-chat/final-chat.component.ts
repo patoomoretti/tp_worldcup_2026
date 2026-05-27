@@ -14,6 +14,7 @@ export class FinalChatPageComponent implements OnInit {
   loading = false;
   sending = false;
   errorMessage = '';
+  worldCupNotReady = false;
 
   constructor(private finalChatService: FinalChatService) {}
 
@@ -37,20 +38,30 @@ export class FinalChatPageComponent implements OnInit {
   }
 
   startFinal(): void {
-  this.sending = true;
-  this.errorMessage = '';
+    this.sending = true;
+    this.errorMessage = '';
+    this.worldCupNotReady = false;
 
-  this.finalChatService.startFinal().subscribe({
-    next: (response: FinalChatApiResponse) => {
-      this.data = response;
-      this.sending = false;
-    },
+    this.finalChatService.startFinal().subscribe({
+      next: (response: FinalChatApiResponse) => {
+        this.data = response;
+        this.sending = false;
+      },
 
-    error: () => {
-      this.errorMessage = 'No se pudo comenzar la final.';
-      this.sending = false;
+      error: () => {
+        this.errorMessage = 'Primero se debe simular el mundial.';
+        this.worldCupNotReady = true;
+        this.sending = false;
       },
     });
+  }
+
+  restartFinal(): void {
+    this.data = null;
+    this.errorMessage = '';
+    this.worldCupNotReady = false;
+
+    this.startFinal();
   }
 
   changeStrategy(strategy: string): void {
@@ -93,35 +104,60 @@ export class FinalChatPageComponent implements OnInit {
     });
   }
 
-  getOptionLabel(label: string): string {
-    const labels: Record<string, string> = {
-      Pass: 'Dar pase',
-      Attack: 'Atacar',
-      Shoot: 'Pegarle al arco',
-      Dribble: 'Gambetear',
-      Cross: 'Tirar centro',
-      Tackle: 'Quitar la pelota',
-      Defend: 'Defender',
-      'Block spaces': 'Cubrir espacios',
-      'Clear ball': 'Rechazar',
-      Press: 'Presionar',
-      'Counter attack': 'Contraatacar',
-      'Quit match': 'Abandonar partido',
-      'Long pass': 'Pase largo',
-      'Keep possession': 'Mantener posesión',
-      'Short pass': 'Pase corto',
-      'Through ball': 'Pase filtrado',
-      'Shoot from distance': 'Rematar de lejos',
-      'Cross into box': 'Centro al área',
-      'Fast attack': 'Contraataque',
-      'Slow build up': 'Salir jugando',
-      'Mark tightly': 'Marcar de cerca',
-      'Hold defensive line': 'Mantener línea defensiva',
-      'Press high': 'Presionar',
-      'Wait for counter': 'Esperar contraataque',
-      'Restart match': 'Comenzar 2do tiempo',
+  translateZone(zone: string | null): string {
+    const zones: Record<string, string> = {
+      MIDFIELD: 'Mediocampo',
+      BOX: 'Área',
+      DEFENSE: 'Defensa',
+      ATTACK: 'Ataque',
     };
 
-    return labels[label] || label;
+    return zone ? zones[zone] || zone : '-';
+  }
+
+  translatePossession(possession: string): string {
+    const possessions: Record<string, string> = {
+      USER: 'Australia',
+      OPPONENT: 'Rival',
+    };
+
+    return possessions[possession] || possession;
+  }
+
+  translateStrategy(strategy: string): string {
+    const strategies: Record<string, string> = {
+      ATTACK: 'Ofensivo',
+      BALANCED: 'Equilibrado',
+      DEFENSE: 'Defensivo',
+      COUNTER_ATTACK: 'Contraataque',
+      POSSESSION: 'Posesivo',
+    };
+
+    return strategies[strategy] || strategy;
+  }
+
+  translateFormation(formation: string | null): string {
+    return formation || '-';
+  }
+
+  translateProfile(profile: string): string {
+    const profiles: Record<string, string> = {
+      BALANCED: 'Equilibrado',
+      AGGRESSIVE: 'Agresivo',
+      PRAGMATIC: 'Pragmático',
+      DEFENSIVE: 'Defensivo',
+    };
+
+    return profiles[profile] || profile;
+  }
+
+  translateResult(result: string | null): string {
+    const results: Record<string, string> = {
+      WIN: 'Victoria',
+      LOSS: 'Derrota',
+      DRAW: 'Empate',
+    };
+
+    return result ? results[result] || result : 'En juego';
   }
 }

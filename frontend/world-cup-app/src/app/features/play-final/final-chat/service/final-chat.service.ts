@@ -13,8 +13,16 @@ export class FinalChatService {
 
   startFinal() {
     return this.http
-      .post<{ data: FinalChatApiResponse }>(this.startUrl, {})
-      .pipe(map((response) => response.data));
+      .post<any>(this.startUrl, {})
+      .pipe(
+        map((response) => {
+          if (!response.success || !response.data) {
+            throw new Error('Primero debe simularse el mundial.');
+          }
+
+          return response.data;
+        })
+      );
   }
 
   play(selectedOption: number) {
