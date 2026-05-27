@@ -43,7 +43,7 @@
 
       <div class="coach-profile-summary">
         <p class="coach-profile-summary-description">
-          Perfil equilibrado, pendiente de cargar desde la API.
+          {{ coachingData.coachProfileDescription }}
         </p>
       </div>
     </article>
@@ -70,21 +70,34 @@
       <form class="coaching-controls-row">
         <div>
           <label for="strategy">Estrategia</label>
-          <select id="strategy" class="coaching-select">
-            <option>BALANCED</option>
-            <option>AGGRESSIVE</option>
-            <option>POSSESSION</option>
-            <option>COUNTER_ATTACK</option>
-          </select>
+          <select
+  id="strategy"
+  class="coaching-select"
+  [value]="viewModel.selectedStrategy"
+>
+  <option
+    *ngFor="let strategy of viewModel.strategies"
+    [value]="strategy.strategy"
+  >
+    {{ strategy.strategy }}
+  </option>
+</select>
         </div>
 
         <div class="coaching-formation-control">
           <label for="formation">Formación</label>
-          <select id="formation" class="coaching-select">
-            <option>4-3-3</option>
-            <option>4-4-2</option>
-            <option>3-5-2</option>
-          </select>
+          <select
+  id="formation"
+  class="coaching-select"
+  [value]="viewModel.selectedFormation"
+>
+  <option
+    *ngFor="let formation of viewModel.formations"
+    [value]="formation.formation"
+  >
+    {{ formation.formation }}
+  </option>
+</select>
         </div>
 
         <button type="button" class="btn coaching-reset-btn coaching-reset-inline">
@@ -93,10 +106,17 @@
       </form>
 
       <div class="coaching-compatibility-status">
-        <span class="coaching-status-pill coaching-status-original">
-          Compatibilidad pendiente de API
-        </span>
-      </div>
+  <span
+    class="coaching-status-pill"
+    [ngClass]="{
+      'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
+      'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
+      'coaching-status-original': viewModel.tacticalStatusTone === 'original'
+    }"
+  >
+    {{ viewModel.tacticalStatusLabelKey }}
+  </span>
+</div>
     </article>
 
     <article class="coaching-panel">
