@@ -1,6 +1,111 @@
-<section class="card">
+<section *ngIf="isLoading" class="card">
   <div class="card-header">
-    <span class="card-title">Cuerpo técnico</span>
+    <span class="card-title">Cuerpo Técnico y Estrategia</span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <p>Cargando información del cuerpo técnico...</p>
+</section>
+
+<section *ngIf="hasError" class="card">
+  <div class="card-header">
+    <span class="card-title">Cuerpo Técnico y Estrategia</span>
+  </div>
+
+  <p>No se pudo cargar la información del cuerpo técnico.</p>
+</section>
+
+<section *ngIf="isEmpty" class="card">
+  <div class="card-header">
+    <span class="card-title">Cuerpo Técnico y Estrategia</span>
+  </div>
+
+  <p>No hay información disponible del cuerpo técnico.</p>
+</section>
+
+<section *ngIf="!isLoading && !hasError && !isEmpty && coachingData" class="card">
+  <header class="card-header">
+    <span class="card-title">Cuerpo Técnico y Estrategia</span>
+  </header>
+
+  <div class="grid grid-3 coaching-layout">
+    <article class="coaching-panel">
+      <h3 class="coaching-panel-title">Panel del Entrenador</h3>
+
+      <p><strong>Nombre:</strong> {{ coachingData.coachName }}</p>
+      <p><strong>Nacionalidad:</strong> {{ coachingData.coachNationality }}</p>
+      <p><strong>Edad:</strong> {{ coachingData.coachAge }}</p>
+
+      <div class="coach-profile-pill-row">
+        <span class="badge profile-chip-small">
+          {{ coachingData.coachProfile }}
+        </span>
+      </div>
+
+      <div class="coach-profile-summary">
+        <p class="coach-profile-summary-description">
+          Perfil equilibrado, pendiente de cargar desde la API.
+        </p>
+      </div>
+    </article>
+
+    <article class="coaching-panel">
+      <h3 class="coaching-panel-title">Configuración Táctica</h3>
+
+      <div class="coaching-current-row">
+        <div>
+          <div class="coaching-current-lbl">Estrategia actual</div>
+          <span class="badge coaching-pill">
+            {{ coachingData.currentStrategy }}
+          </span>
+        </div>
+
+        <div>
+          <div class="coaching-current-lbl">Formación actual</div>
+          <span class="badge coaching-pill">
+            {{ coachingData.currentFormation }}
+          </span>
+        </div>
+      </div>
+
+      <form class="coaching-controls-row">
+        <div>
+          <label for="strategy">Estrategia</label>
+          <select id="strategy" class="coaching-select">
+            <option>BALANCED</option>
+            <option>AGGRESSIVE</option>
+            <option>POSSESSION</option>
+            <option>COUNTER_ATTACK</option>
+          </select>
+        </div>
+
+        <div class="coaching-formation-control">
+          <label for="formation">Formación</label>
+          <select id="formation" class="coaching-select">
+            <option>4-3-3</option>
+            <option>4-4-2</option>
+            <option>3-5-2</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn coaching-reset-btn coaching-reset-inline">
+          Restaurar táctica
+        </button>
+      </form>
+
+      <div class="coaching-compatibility-status">
+        <span class="coaching-status-pill coaching-status-original">
+          Compatibilidad pendiente de API
+        </span>
+      </div>
+    </article>
+
+    <article class="coaching-panel">
+      <h3 class="coaching-panel-title">Rating del Equipo</h3>
+
+      <p><strong>Ataque:</strong> {{ coachingData.attackRating }}</p>
+      <p><strong>Mediocampo:</strong> {{ coachingData.midfieldRating }}</p>
+      <p><strong>Defensa:</strong> {{ coachingData.defenseRating }}</p>
+      <p><strong>General:</strong> {{ coachingData.overallRating }}</p>
+    </article>
+  </div>
 </section>
