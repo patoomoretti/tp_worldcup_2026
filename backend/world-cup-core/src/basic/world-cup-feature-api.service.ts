@@ -71,7 +71,7 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       lang: this.resolveLang(lang),
     });
   }
-//agrego 22-05 13:57
+
   public async getTeamCoaches<T = unknown>(teamId: string): Promise<T> {
     return this.getEndpointData<T>('/teams/coaches', {
       teamId,
@@ -101,6 +101,26 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
   public async listFormations<T = unknown>(lang?: string): Promise<T> {
     return this.getEndpointData<T>('/match/formations', {
       lang: this.resolveLang(lang),
+    });
+ 
+  }
+  public async selectTeamStrategy<T = unknown>(teamId: string,strategy: string,): Promise<T> {
+    return this.postEndpointData<T>('/match/select-strategy', {
+      teamId,
+      strategy,
+    });
+  }
+
+  public async selectTeamFormation<T = unknown>(teamId: string,formation: string,): Promise<T> {
+    return this.postEndpointData<T>('/match/select-formation', {
+      teamId,
+      formation,
+    });
+  }
+
+  public async resetTeamTactics<T = unknown>(teamId: string): Promise<T> {
+    return this.postEndpointData<T>('/match/reset-team-tactics', {
+      teamId,
     });
   }
 }
