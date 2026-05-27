@@ -21,6 +21,11 @@ interface CoachingMetric {
   value: number;
 }
 
+interface TeamRatingMetric {
+  label: string;
+  value: number;
+}
+
 @Component({
   selector: 'app-coaching-page',
   standalone: false,
@@ -89,12 +94,25 @@ export class CoachingPageComponent implements OnInit {
     }
 
     return [
-      { label: 'Toma de Riesgos', value: this.viewModel.coach.riskAppetite },
-      { label: 'Manejo del Partido', value: this.viewModel.coach.gameManagement },
+      { label: 'Toma de riesgos', value: this.viewModel.coach.riskAppetite },
+      { label: 'Manejo del partido', value: this.viewModel.coach.gameManagement },
       { label: 'Adaptación táctica', value: this.viewModel.coach.adaptability },
       { label: 'Intensidad de presión', value: this.viewModel.coach.pressingBias },
-      { label: 'Estilo de posesión', value: this.viewModel.coach.possessionBias },
-      { label: 'Solidez Defensiva', value: this.viewModel.coach.defenseBias },
+      { label: 'Tendencia a la posesión', value: this.viewModel.coach.possessionBias },
+      { label: 'Solidez defensiva', value: this.viewModel.coach.defenseBias },
+    ];
+  }
+
+  get teamRatingMetrics(): TeamRatingMetric[] {
+    if (!this.viewModel.stats) {
+      return [];
+    }
+
+    return [
+      { label: 'Ataque', value: this.viewModel.stats.attack },
+      { label: 'Mediocampo', value: this.viewModel.stats.midfield },
+      { label: 'Defensa', value: this.viewModel.stats.defense },
+      { label: 'General', value: this.viewModel.stats.overall },
     ];
   }
 }

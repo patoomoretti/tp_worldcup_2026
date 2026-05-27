@@ -138,10 +138,20 @@
     <article class="coaching-panel">
       <h3 class="coaching-panel-title">Rating del Equipo</h3>
 
-      <p><strong>Ataque:</strong> {{ coachingData.attackRating }}</p>
-      <p><strong>Mediocampo:</strong> {{ coachingData.midfieldRating }}</p>
-      <p><strong>Defensa:</strong> {{ coachingData.defenseRating }}</p>
-      <p><strong>General:</strong> {{ coachingData.overallRating }}</p>
+      <div class="team-rating-chart">
+        <div class="team-rating-column" *ngFor="let rating of teamRatingMetrics">
+          <strong class="team-rating-value">{{ rating.value }}</strong>
+
+          <div class="team-rating-vertical-track">
+            <div
+              class="team-rating-vertical-fill"
+              [style.height.%]="rating.value"
+            ></div>
+          </div>
+
+          <span class="team-rating-label">{{ rating.label }}</span>
+        </div>
+      </div>
     </article>
   </div>
 </section>
