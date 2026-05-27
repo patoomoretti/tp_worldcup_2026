@@ -46,6 +46,22 @@
           {{ coachingData.coachProfileDescription }}
         </p>
       </div>
+
+      <div class="coach-metrics">
+        <div class="coach-metric-row" *ngFor="let metric of coachMetrics">
+          <div class="coach-metric-header">
+            <span>{{ metric.label }}</span>
+            <strong>{{ metric.value }}/100</strong>
+          </div>
+
+          <div class="coach-metric-bar">
+            <div
+              class="coach-metric-bar-fill"
+              [style.width.%]="metric.value"
+            ></div>
+          </div>
+        </div>
+      </div>
     </article>
 
     <article class="coaching-panel">
@@ -71,33 +87,33 @@
         <div>
           <label for="strategy">Estrategia</label>
           <select
-  id="strategy"
-  class="coaching-select"
-  [value]="viewModel.selectedStrategy"
->
-  <option
-    *ngFor="let strategy of viewModel.strategies"
-    [value]="strategy.strategy"
-  >
-    {{ strategy.strategy }}
-  </option>
-</select>
+            id="strategy"
+            class="coaching-select"
+            [value]="viewModel.selectedStrategy"
+          >
+            <option
+              *ngFor="let strategy of viewModel.strategies"
+              [value]="strategy.strategy"
+            >
+              {{ strategy.strategy }}
+            </option>
+          </select>
         </div>
 
         <div class="coaching-formation-control">
           <label for="formation">Formación</label>
           <select
-  id="formation"
-  class="coaching-select"
-  [value]="viewModel.selectedFormation"
->
-  <option
-    *ngFor="let formation of viewModel.formations"
-    [value]="formation.formation"
-  >
-    {{ formation.formation }}
-  </option>
-</select>
+            id="formation"
+            class="coaching-select"
+            [value]="viewModel.selectedFormation"
+          >
+            <option
+              *ngFor="let formation of viewModel.formations"
+              [value]="formation.formation"
+            >
+              {{ formation.formation }}
+            </option>
+          </select>
         </div>
 
         <button type="button" class="btn coaching-reset-btn coaching-reset-inline">
@@ -106,17 +122,17 @@
       </form>
 
       <div class="coaching-compatibility-status">
-  <span
-    class="coaching-status-pill"
-    [ngClass]="{
-      'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
-      'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
-      'coaching-status-original': viewModel.tacticalStatusTone === 'original'
-    }"
-  >
-    {{ viewModel.tacticalStatusLabelKey }}
-  </span>
-</div>
+        <span
+          class="coaching-status-pill"
+          [ngClass]="{
+            'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
+            'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
+            'coaching-status-original': viewModel.tacticalStatusTone === 'original'
+          }"
+        >
+          {{ viewModel.tacticalStatusLabelKey }}
+        </span>
+      </div>
     </article>
 
     <article class="coaching-panel">

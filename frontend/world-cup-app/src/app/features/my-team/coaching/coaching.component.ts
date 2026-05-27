@@ -16,6 +16,11 @@ interface CoachingPageData {
   overallRating: string;
 }
 
+interface CoachingMetric {
+  label: string;
+  value: number;
+}
+
 @Component({
   selector: 'app-coaching-page',
   standalone: false,
@@ -60,7 +65,7 @@ export class CoachingPageComponent implements OnInit {
         this.viewModel.coach.profileLabel ?? this.viewModel.coach.profile,
       coachProfileDescription:
         this.viewModel.coach.profileDescription ??
-        'Perfil pendiente de cargar desde la API.',
+        'Profile description pending from API.',
       currentStrategy:
         this.viewModel.selectedStrategy ||
         this.viewModel.strategy?.strategy ||
@@ -76,5 +81,20 @@ export class CoachingPageComponent implements OnInit {
       defenseRating: this.viewModel.stats?.defense?.toString() ?? '--',
       overallRating: this.viewModel.stats?.overall?.toString() ?? '--',
     };
+  }
+
+  get coachMetrics(): CoachingMetric[] {
+    if (!this.viewModel.coach) {
+      return [];
+    }
+
+    return [
+      { label: 'Toma de Riesgos', value: this.viewModel.coach.riskAppetite },
+      { label: 'Manejo del Partido', value: this.viewModel.coach.gameManagement },
+      { label: 'Adaptación táctica', value: this.viewModel.coach.adaptability },
+      { label: 'Intensidad de presión', value: this.viewModel.coach.pressingBias },
+      { label: 'Estilo de posesión', value: this.viewModel.coach.possessionBias },
+      { label: 'Solidez Defensiva', value: this.viewModel.coach.defenseBias },
+    ];
   }
 }
