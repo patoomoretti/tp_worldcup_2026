@@ -131,23 +131,25 @@
       </form>
 
       <div class="coaching-compatibility-status">
-        <span
-          class="coaching-status-pill"
-          [ngClass]="{
-            'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
-            'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
-            'coaching-status-original': viewModel.tacticalStatusTone === 'original'
-          }"
-        >
-          {{ viewModel.tacticalStatusLabelKey }}
-        </span>
+        <div class="coaching-compatibility-message">
+          <span
+            class="coaching-status-pill"
+            [ngClass]="{
+              'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
+              'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
+              'coaching-status-original': viewModel.tacticalStatusTone === 'original'
+            }"
+          >
+            {{ viewModel.tacticalStatusLabelKey }}
+          </span>
 
-        <p
-          *ngIf="!viewModel.isSelectedFormationCompatible"
-          class="coaching-compatibility-warning"
-        >
-          Puede aplicar penalización en el rating.
-        </p>
+          <p
+            *ngIf="!viewModel.isSelectedFormationCompatible"
+            class="coaching-compatibility-warning"
+          >
+            Puede aplicar penalización en el rating.
+          </p>
+        </div>
       </div>
     </article>
 
