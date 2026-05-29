@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
+import { Observable, catchError, finalize, map, of, switchMap, tap } from 'rxjs';
 import { BaseApiService } from '../../../../core/services/base-api.service';
 import { CoachingViewModel } from '../model/coaching-view-model.interface';
 import { CoachingOverviewData } from '../model/coaching-api.interface';
@@ -42,6 +42,70 @@ export class CoachingService extends BaseApiService {
     this.loadCoachingData().subscribe();
   }
 
+  updateStrategy(strategy: string): void {
+    if (!strategy || strategy === this.pageState.selectedStrategy) {
+      return;
+    }
+
+    this.pageState.selectedStrategy = strategy;
+    this.pageState.savingStrategy = true;
+    this.pageState.errorMessage = '';
+
+    this.post<void>('/my-team/coaching/strategy', { strategy })
+      .pipe(
+        switchMap(() => this.loadCoachingData()),
+        catchError(() => {
+          this.pageState.errorMessage = 'No se pudo actualizar la estrategia.';
+          return of(undefined);
+        }),
+        finalize(() => {
+          this.pageState.savingStrategy = false;
+        }),
+      )
+      .subscribe();
+  }
+
+  updateFormation(formation: string): void {
+    if (!formation || formation === this.pageState.selectedFormation) {
+      return;
+    }
+
+    this.pageState.selectedFormation = formation;
+    this.pageState.savingFormation = true;
+    this.pageState.errorMessage = '';
+
+    this.post<void>('/my-team/coaching/formation', { formation })
+      .pipe(
+        switchMap(() => this.loadCoachingData()),
+        catchError(() => {
+          this.pageState.errorMessage = 'No se pudo actualizar la formación.';
+          return of(undefined);
+        }),
+        finalize(() => {
+          this.pageState.savingFormation = false;
+        }),
+      )
+      .subscribe();
+  }
+
+  resetTactics(): void {
+    this.pageState.savingResetDefault = true;
+    this.pageState.errorMessage = '';
+
+    this.post<void>('/my-team/coaching/reset', {})
+      .pipe(
+        switchMap(() => this.loadCoachingData()),
+        catchError(() => {
+          this.pageState.errorMessage = 'No se pudo restaurar la táctica por defecto.';
+          return of(undefined);
+        }),
+        finalize(() => {
+          this.pageState.savingResetDefault = false;
+        }),
+      )
+      .subscribe();
+  }
+
   private loadCoachingData(): Observable<void> {
     const lang = this.getCurrentLang();
 
@@ -64,8 +128,10 @@ export class CoachingService extends BaseApiService {
         this.pageState.strategyPenalty = payload.strategyPenalty ?? 0;
 
         this.pageState.selectedTeamLabel = payload.coach?.teamName ?? payload.teamId;
+
         this.pageState.selectedStrategy =
           payload.strategy?.strategy ?? payload.stats?.current_strategy ?? '';
+
         this.pageState.selectedFormation =
           payload.formation?.formation ?? payload.stats?.current_formation ?? '';
 
@@ -89,7 +155,7 @@ export class CoachingService extends BaseApiService {
 
         this.pageState.tacticalStatusLabelKey = this.pageState.isSelectedFormationCompatible
           ? 'Combinación táctica compatible'
-          : 'Combinación táctica incompatible';
+          : 'Combinación no recomendada';
       }),
       map(() => undefined),
       catchError(() => {

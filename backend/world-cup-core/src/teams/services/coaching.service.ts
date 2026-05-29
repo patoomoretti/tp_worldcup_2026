@@ -1,4 +1,4 @@
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpStatus, Injectable } from '@nestjs/common';
 import { AdminService } from '../../admin/admin.service';
 import { AbstractBaseService } from '../../basic/abstract-base.service';
 import {
@@ -111,6 +111,12 @@ interface CoachingOverviewData {
   compatibility: CoachingCompatibility;
 }
 
+interface CoachingUpdateResponse {
+  teamId: string;
+  strategy?: string;
+  formation?: string;
+}
+
 const COACHING_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
   [HttpStatus.NOT_FOUND]: {
     messageCode: 'WC_COACHING_UNAVAILABLE',
@@ -119,6 +125,10 @@ const COACHING_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
   [HttpStatus.CONFLICT]: {
     messageCode: 'WC_COACHING_UNAVAILABLE',
     message: 'Coaching data is not available right now. Try again in a moment.',
+  },
+  [HttpStatus.BAD_REQUEST]: {
+    messageCode: 'WC_COACHING_INVALID_REQUEST',
+    message: 'Invalid coaching request.',
   },
 };
 
@@ -214,6 +224,68 @@ export class CoachingService extends AbstractBaseService {
         COACHING_API_ERROR_FALLBACK,
       );
     }
+  }
+
+  public async updateStrategy(strategy: string): Promise<CoachingUpdateResponse> {
+    try {
+      const teamId = this.getCurrentTeamId();
+      const normalizedStrategy = this.normalizeRequiredValue(strategy, 'strategy');
+
+      return await this.worldCupFeatureApiService.selectTeamStrategy<CoachingUpdateResponse>(
+        teamId,
+        normalizedStrategy,
+      );
+    } catch (error) {
+      ErrorUtils.mapWorldCupApiError(
+        error,
+        COACHING_API_ERROR_STATUS_MAP,
+        COACHING_API_ERROR_FALLBACK,
+      );
+    }
+  }
+
+  public async updateFormation(formation: string): Promise<CoachingUpdateResponse> {
+    try {
+      const teamId = this.getCurrentTeamId();
+      const normalizedFormation = this.normalizeRequiredValue(formation, 'formation');
+
+      return await this.worldCupFeatureApiService.selectTeamFormation<CoachingUpdateResponse>(
+        teamId,
+        normalizedFormation,
+      );
+    } catch (error) {
+      ErrorUtils.mapWorldCupApiError(
+        error,
+        COACHING_API_ERROR_STATUS_MAP,
+        COACHING_API_ERROR_FALLBACK,
+      );
+    }
+  }
+
+  public async resetTactics(): Promise<CoachingUpdateResponse> {
+    try {
+      const teamId = this.getCurrentTeamId();
+
+      return await this.worldCupFeatureApiService.resetTeamTactics<CoachingUpdateResponse>(
+        teamId,
+      );
+    } catch (error) {
+      ErrorUtils.mapWorldCupApiError(
+        error,
+        COACHING_API_ERROR_STATUS_MAP,
+        COACHING_API_ERROR_FALLBACK,
+      );
+    }
+  }
+
+  private normalizeRequiredValue(value: string, fieldName: string): string {
+    const normalizedValue = value?.trim();
+
+    if (!normalizedValue) {
+      throw new BadRequestException(`${fieldName} is required.`);
+    }
+
+    return normalizedValue;
   }
 
   private enrichCoach(

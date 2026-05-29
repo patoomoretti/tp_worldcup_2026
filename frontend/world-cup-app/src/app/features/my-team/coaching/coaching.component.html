@@ -43,8 +43,24 @@
 
       <div class="coach-profile-summary">
         <p class="coach-profile-summary-description">
-          Perfil equilibrado, pendiente de cargar desde la API.
+          {{ coachingData.coachProfileDescription }}
         </p>
+      </div>
+
+      <div class="coach-metrics">
+        <div class="coach-metric-row" *ngFor="let metric of coachMetrics">
+          <div class="coach-metric-header">
+            <span>{{ metric.label }}</span>
+            <strong>{{ metric.value }}/100</strong>
+          </div>
+
+          <div class="coach-metric-bar">
+            <div
+              class="coach-metric-bar-fill"
+              [style.width.%]="metric.value"
+            ></div>
+          </div>
+        </div>
       </div>
     </article>
 
@@ -70,42 +86,90 @@
       <form class="coaching-controls-row">
         <div>
           <label for="strategy">Estrategia</label>
-          <select id="strategy" class="coaching-select">
-            <option>BALANCED</option>
-            <option>AGGRESSIVE</option>
-            <option>POSSESSION</option>
-            <option>COUNTER_ATTACK</option>
+          <select
+            id="strategy"
+            class="coaching-select"
+            [disabled]="viewModel.savingStrategy"
+            (change)="onStrategyChange($event)"
+          >
+            <option
+              *ngFor="let strategy of viewModel.strategies"
+              [value]="strategy.strategy"
+              [selected]="strategy.strategy === viewModel.selectedStrategy"
+            >
+              {{ strategy.strategy }}
+            </option>
           </select>
         </div>
 
         <div class="coaching-formation-control">
           <label for="formation">Formación</label>
-          <select id="formation" class="coaching-select">
-            <option>4-3-3</option>
-            <option>4-4-2</option>
-            <option>3-5-2</option>
+          <select
+            id="formation"
+            class="coaching-select"
+            [disabled]="viewModel.savingFormation"
+            (change)="onFormationChange($event)"
+          >
+            <option
+              *ngFor="let formation of viewModel.formations"
+              [value]="formation.formation"
+              [selected]="formation.formation === viewModel.selectedFormation"
+            >
+              {{ formation.formation }}
+            </option>
           </select>
         </div>
 
-        <button type="button" class="btn coaching-reset-btn coaching-reset-inline">
-          Restaurar táctica
+        <button
+          type="button"
+          class="btn coaching-reset-btn coaching-reset-inline"
+          [disabled]="viewModel.savingResetDefault"
+          (click)="onResetTactics()"
+        >
+          {{ viewModel.savingResetDefault ? 'Restaurando...' : 'Restaurar táctica' }}
         </button>
       </form>
 
       <div class="coaching-compatibility-status">
-        <span class="coaching-status-pill coaching-status-original">
-          Compatibilidad pendiente de API
-        </span>
+        <div class="coaching-compatibility-message">
+          <span
+            class="coaching-status-pill"
+            [ngClass]="{
+              'coaching-status-compatible': viewModel.tacticalStatusTone === 'compatible',
+              'coaching-status-incompatible': viewModel.tacticalStatusTone === 'incompatible',
+              'coaching-status-original': viewModel.tacticalStatusTone === 'original'
+            }"
+          >
+            {{ viewModel.tacticalStatusLabelKey }}
+          </span>
+
+          <p
+            *ngIf="!viewModel.isSelectedFormationCompatible"
+            class="coaching-compatibility-warning"
+          >
+            Puede aplicar penalización en el rating.
+          </p>
+        </div>
       </div>
     </article>
 
     <article class="coaching-panel">
       <h3 class="coaching-panel-title">Rating del Equipo</h3>
 
-      <p><strong>Ataque:</strong> {{ coachingData.attackRating }}</p>
-      <p><strong>Mediocampo:</strong> {{ coachingData.midfieldRating }}</p>
-      <p><strong>Defensa:</strong> {{ coachingData.defenseRating }}</p>
-      <p><strong>General:</strong> {{ coachingData.overallRating }}</p>
+      <div class="team-rating-chart">
+        <div class="team-rating-column" *ngFor="let rating of teamRatingMetrics">
+          <strong class="team-rating-value">{{ rating.value }}</strong>
+
+          <div class="team-rating-vertical-track">
+            <div
+              class="team-rating-vertical-fill"
+              [style.height.%]="rating.value"
+            ></div>
+          </div>
+
+          <span class="team-rating-label">{{ rating.label }}</span>
+        </div>
+      </div>
     </article>
   </div>
 </section>
