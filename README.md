@@ -52,8 +52,8 @@ Entre sus responsabilidades se incluyen:
 | 1 | Joaquin D'Andrea | Cuerpo Técnico y Estrategia | Mi Equipo |
 | 2 | Ruth Mane Petit Frere | Rivales Históricos | Mi Equipo |
 | 3 | Agostina Morales | Fase de Grupos | El Mundial |
-| 4 |Juan Carlos Quinteros | Camino del Equipo | El Mundial |
-| 5 | | Detalles de Partidos | El Mundial |
+| 4 | Juan Carlos Quinteros | Camino del Equipo | El Mundial |
+| 5 | Francisco Cuce | Detalles de Partidos | El Mundial |
 | 6 | Antonio Guerendiain | Estadísticas y Premios | El Mundial |
 | 7 | Leonel Pereyra | Historial de Mundiales | El Mundial |
 | 8 | Jezabel Di Franco | Eventos en Vivo | La Final |
