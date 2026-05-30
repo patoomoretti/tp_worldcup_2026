@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { AdminService } from "../../admin/admin.service";
 import { AbstractBaseService } from "../../basic/abstract-base.service";
 import { WorldCupFeatureApiService } from "../../basic/world-cup-feature-api.service";
@@ -10,6 +10,35 @@ import {
   JourneyMatchModel,
   JourneyScreenModel,
 } from "./model/journey-service.model";
+
+import {
+  ApiErrorMappingRule,
+  ApiErrorStatusMap,
+  ErrorUtils,
+} from "../../basic/error/error.utils";
+import { WorldCupCoreErrorCode } from "../../basic/model/world-cup-core-error-code.enum";
+
+const JOURNEY_UNAVAILABLE_MESSAGE =
+  "No hay una simulación activa para mostrar el camino del equipo.";
+
+const JOURNEY_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
+  [HttpStatus.NOT_FOUND]: {
+    messageCode: WorldCupCoreErrorCode.WC_JOURNEY_UNAVAILABLE,
+    message: JOURNEY_UNAVAILABLE_MESSAGE,
+    statusCode: HttpStatus.CONFLICT,
+  },
+  [HttpStatus.CONFLICT]: {
+    messageCode: WorldCupCoreErrorCode.WC_JOURNEY_UNAVAILABLE,
+    message: JOURNEY_UNAVAILABLE_MESSAGE,
+    statusCode: HttpStatus.CONFLICT,
+  },
+};
+
+const JOURNEY_API_ERROR_FALLBACK: ApiErrorMappingRule = {
+  messageCode: WorldCupCoreErrorCode.WC_JOURNEY_FETCH_FAILED,
+  message: "No se pudo obtener el camino del equipo desde la WorldCupAPI.",
+  statusCode: HttpStatus.BAD_GATEWAY,
+};
 
 const RESULT_LABELS: Record<string, string> = {
   WIN: "Victoria",
@@ -47,12 +76,24 @@ export class JourneyService extends AbstractBaseService {
   public async getJourney(lang?: string): Promise<JourneyScreenModel> {
     const teamId = this.getCurrentTeamId();
     const resolvedLang = this.resolveLang(lang);
-    const journey = await this.worldCupFeatureApiService.getCurrentTeamJourney(
-      teamId,
-      resolvedLang,
-    );
+    try {
+      const journey =
+        await this.worldCupFeatureApiService.getCurrentTeamJourney(
+          teamId,
+          resolvedLang,
+        );
 
-    return this.mapToJourneyScreenModel(journey);
+      return this.mapToJourneyScreenModel(journey);
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      ErrorUtils.mapWorldCupApiError(
+        error,
+        JOURNEY_API_ERROR_STATUS_MAP,
+        JOURNEY_API_ERROR_FALLBACK,
+      );
+    }
   }
 
   private mapToJourneyScreenModel(
