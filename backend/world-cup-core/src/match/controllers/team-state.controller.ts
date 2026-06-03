@@ -1,25 +1,18 @@
 import { Controller, Get } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AbstractController } from '../../basic/abstract.controller';
+import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { TeamStateService } from '../services/team-state.service';
 
 @ApiTags('final-match')
 @Controller('final-match')
-export class TeamStateController extends AbstractController {
+export class TeamStateController {
 
   constructor(
     private readonly teamStateService: TeamStateService,
-  ) {
-    super();
-  }
+  ) {}
 
+  @ApiOperation({ summary: 'Obtiene el estado actual del plantel de ambos equipos en la final' })
   @Get('team-state')
-  @ApiOperation({ summary: 'Final Match - Team State component' })
-  public async getTeamState(): Promise<unknown> {
-
-    return this.createOkResponse(
-      await this.teamStateService.getTeamState(),
-    );
-
+  public async getTeamState() {
+    return await this.teamStateService.getTeamState();
   }
 }
