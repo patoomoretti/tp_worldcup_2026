@@ -2,5 +2,45 @@
   <div class="card-header">
     <span class="card-title">Camino del equipo</span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <p *ngIf="pageState.loading">Cargando camino del equipo...</p>
+
+  <p *ngIf="!pageState.loading && pageState.errorMessage">
+    {{ pageState.errorMessage }}
+  </p>
+
+  <div *ngIf="!pageState.loading && pageState.showNoSimulationState">
+    <p>Primero tenes que simular un Mundial para ver el camino del equipo.</p>
+  </div>
+
+  <div *ngIf="!pageState.loading && pageState.journey">
+    <h3>{{ pageState.journey.teamName }}</h3>
+
+    <p>{{ pageState.journey.summary }}</p>
+
+    <p>
+      Etapa alcanzada:
+      {{ pageState.journey.stageReachedLabel }}
+    </p>
+
+    <p>
+      Partidos jugados:
+      {{ pageState.journey.matchesPlayed }}
+    </p>
+
+    <ul>
+      <li *ngFor="let match of pageState.journey.matches">
+        <strong> {{ match.stageLabel }}</strong>
+
+        {{ match.opponentFlag }}
+        {{ match.opponentTeamName }}
+
+        {{ match.scoreLabel }}
+
+        {{ match.resultLabel }}
+
+        {{ match.resolutionLabel }}
+      </li>
+    </ul>
+  </div>
 </section>
