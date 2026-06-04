@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-
+import { LiveEventsService } from "./service/live-events.service";
 @Component({
   selector: "app-live-events-page",
   standalone: false,
@@ -9,12 +9,16 @@ import { Component, OnInit } from "@angular/core";
 export class LiveEventsPageComponent implements OnInit {
   eventosEnVivo: any[] = [];
 
+  constructor(private liveEventsService: LiveEventsService) {}
+
   ngOnInit() {
-    fetch("http://localhost:4101/worldCupCore/final-match/eventos-prueba")
-      .then((res) => res.json())
-      .then((data) => {
-        this.eventosEnVivo = data;
-      })
-      .catch((err) => console.log("Error al traer eventos:", err));
+    this.liveEventsService.obtenerEventosGeniales().subscribe({
+      next: (respuesta) => {
+        this.eventosEnVivo = respuesta.data;
+      },
+      error: (error) => {
+        console.error("Error al traer eventos:", error);
+      },
+    });
   }
 }

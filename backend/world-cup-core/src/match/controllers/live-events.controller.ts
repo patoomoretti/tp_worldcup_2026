@@ -10,4 +10,8 @@ export class LiveEventsController {
   obtenerEventosGeniales() {
     return this.liveEventsService.obtenerEventosHardcodeados();
   }
+  @Get("eventos-geniales-api")
+  async obtenerEventosGenialesApi() {
+    return await this.liveEventsService.obtenerEventosReal();
+  }
 }

@@ -34,4 +34,11 @@ export class LiveEventsService {
 
     return eventosFalsos;
   }
+
+async obtenerEventosReal() {
+  const respuesta = await fetch('http://localhost:5101/worldCup/match/message-types');
+  const datos = await respuesta.json();
+  return datos;
 }
+}
+
