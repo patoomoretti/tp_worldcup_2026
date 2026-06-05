@@ -37,7 +37,7 @@
     "test:same-turn-substitution-guard": "ts-node -r tsconfig-paths/register ./scripts/tests/match-substitution-same-turn-guard.spec.ts",
     "test:turn-orchestrator-onfield-only": "ts-node -r tsconfig-paths/register ./scripts/tests/match-turn-orchestrator-onfield-only.spec.ts",
     "test:pipeline-onfield-carrier-only": "ts-node -r tsconfig-paths/register ./scripts/tests/match-pipeline-onfield-carrier-only.spec.ts",
-    "db:seed": "bash ./scripts/seed-initial-data.sh",
+    "db:seed": "node ./scripts/seed-initial-data.js",
     "prestart": "npm run db:seed",
     "prestart:dev": "npm run db:seed",
     "prestart:debug": "npm run db:seed",

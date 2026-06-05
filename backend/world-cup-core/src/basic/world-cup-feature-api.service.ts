@@ -71,4 +71,16 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       lang: this.resolveLang(lang),
     });
   }
+
+  public async getCurrentWorldCupStats(lang?: string): Promise<unknown> {
+    return this.getEndpointData<unknown>('/world-cup/current/stats', {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async getCurrentWorldCupAwards(lang?: string): Promise<unknown[]> {
+    return this.getEndpointData<unknown[]>('/world-cup/current/awards', {
+      lang: this.resolveLang(lang),
+    });
+  }
 }
