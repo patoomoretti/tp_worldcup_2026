@@ -127,6 +127,13 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
     );
   }
 
+  public async getCurrentMatches(stage?: string, lang?: string): Promise<unknown[]> {
+    return this.getEndpointData<unknown[]>('/world-cup/current/matches', {
+      stage,
+      lang: this.resolveLang(lang),
+    });
+  }
+
   public async getTeamCoaches<T = unknown>(teamId: string): Promise<T> {
     return this.getEndpointData<T>('/teams/coaches', {
       teamId,
