@@ -41,7 +41,7 @@ Entre sus responsabilidades se incluyen:
 - Centralizar consultas técnicas y comunicación con la cátedra.
 - Ayudar a destrabar problemas técnicos dentro del equipo.
 
-**Nombre del Tech Lead:**  [Completar con Nombre]
+**Nombre del Tech Lead: Patricio Moretti**
 
 ### Integrantes por funcionalidad
 
@@ -49,16 +49,16 @@ Entre sus responsabilidades se incluyen:
 
 | # | Integrante | Funcionalidad | Sección |
 |---|-----------|---------------|---------|
-| 1 | | Cuerpo Técnico y Estrategia | Mi Equipo |
-| 2 | | Rivales Históricos | Mi Equipo |
-| 3 | | Fase de Grupos | El Mundial |
-| 4 | | Camino del Equipo | El Mundial |
-| 5 | | Detalles de Partidos | El Mundial |
+| 1 | Joaquin D'Andrea | Cuerpo Técnico y Estrategia | Mi Equipo |
+| 2 | Ruth Mane Petit Frere | Rivales Históricos | Mi Equipo |
+| 3 | Agostina Morales | Fase de Grupos | El Mundial |
+| 4 | Juan Carlos Quinteros | Camino del Equipo | El Mundial |
+| 5 | Francisco Cuce | Detalles de Partidos | El Mundial |
 | 6 | Antonio Guerendiain | Estadísticas y Premios | El Mundial |
-| 7 | | Historial de Mundiales | El Mundial |
-| 8 | | Eventos en Vivo | La Final |
-| 9 | | Estado del Equipo en la Final | La Final |
-| 10 | | **Jugar la Final** *(Responsabilidad Grupal)* | La Final |
+| 7 | Leonel Pereyra | Historial de Mundiales | El Mundial |
+| 8 | Jezabel Di Franco | Eventos en Vivo | La Final |
+| 9 | Patricio Moretti | Estado del Equipo en la Final | La Final |
+| 10 | Thiago Borro | **Jugar la Final** *(Responsabilidad Grupal)* | La Final |
 
 > **Jugar la Final** es obligatoria para la aprobación del TP y responsabilidad de todo el grupo. Debe poder jugarse de principio a fin sin errores. De ella dependen: Eventos en Vivo, Estado del Equipo, Estadísticas y Premios e Historial de Mundiales.
 
@@ -112,7 +112,7 @@ WORLD_CUP_API_BASE_PATH=/worldCup
 
 CORS_ALLOWED_ORIGIN=http://localhost:3101
 
-TEAM_ID=arg          # ID del equipo asignado a este grupo
+TEAM_ID=aus          # ID del equipo asignado a este grupo
 APP_LANG=es          # Idioma de las respuestas de la WorldCupAPI
 ```
 
