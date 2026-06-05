@@ -6,9 +6,10 @@ import { TeamStateController } from './controllers/team-state.controller';
 import { LiveEventsService } from './services/live-events.service';
 import { PlayFinalService } from './services/play-final.service';
 import { TeamStateService } from './services/team-state.service';
+import { BasicModule } from 'src/basic/basic.module';
 
 @Module({
-  imports: [AdminModule],
+  imports: [AdminModule, BasicModule],
   controllers: [TeamStateController, LiveEventsController, PlayFinalController],
   providers: [TeamStateService, LiveEventsService, PlayFinalService],
 })
