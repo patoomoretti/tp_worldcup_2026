@@ -185,34 +185,4 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       teamId,
     });
   }
-
-  public async getWorldCupHistory(): Promise<string[]> {
-    return this.getEndpointData<string[]>('/world-cup/history');
-  }
-
-  public async getWorldCupById<T = unknown>(worldCupId: string): Promise<T> {
-    return this.getEndpointData<T>(`/world-cup/${worldCupId}`);
-  }
-
-  public async getWorldCupStats<T = unknown>(worldCupId: string): Promise<T> {
-    return this.getEndpointData<T>(`/world-cup/${worldCupId}/stats`);
-  }
-
-  public async getWorldCupAwards<T = unknown>(worldCupId: string, lang?: string): Promise<T> {
-    return this.getEndpointData<T>(`/world-cup/${worldCupId}/awards`, {
-      lang: this.resolveLang(lang),
-    });
-  }
-
-  public async getCurrentWorldCupStats(lang?: string): Promise<unknown> {
-    return this.getEndpointData<unknown>('/world-cup/current/stats', {
-      lang: this.resolveLang(lang),
-    });
-  }
-
-  public async getCurrentWorldCupAwards(lang?: string): Promise<unknown[]> {
-    return this.getEndpointData<unknown[]>('/world-cup/current/awards', {
-      lang: this.resolveLang(lang),
-    });
-  }
 }
