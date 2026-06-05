@@ -123,4 +123,8 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       teamId,
     });
   }
+
+  public async getTeamRivals<T = unknown>(teamId: string): Promise<T> {
+  return this.getEndpointData<T>(`/teams/${teamId}/rivals`);
+}
 }
