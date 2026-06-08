@@ -70,19 +70,15 @@
           </button>
         </div>
 
-        <div
-          class="action-message"
-          *ngIf="data.isFinished">
+        <div class="action-message" *ngIf="data.isFinished">
           Partido finalizado: {{ translateResult(data.result) }}
+          <br><br>
+          Para disputar una nueva final, primero simulá un nuevo mundial.
         </div>
 
-        <div
-          class="quick-options-list"
-          *ngIf="data.isFinished">
-          <button
-            class="quick-option-btn quick-option-btn-primary"
-            (click)="restartFinal()">
-            Jugar nueva final
+        <div class="quick-options-list" *ngIf="data.isFinished">
+          <button class="quick-option-btn quick-option-btn-primary" (click)="goToSimulateFinal()">
+            Ir a Simular Final
           </button>
         </div>
       </div>
@@ -141,7 +137,7 @@
 
         <div class="summary-item">
           <span>DT rival:</span>
-          <strong>{{ translateProfile(data.opponentCoachName) }}</strong>
+          <strong>{{ data.opponentCoachName }}</strong>
         </div>
 
         <div class="summary-item">
@@ -229,6 +225,13 @@
 
   <div *ngIf="errorMessage" class="error-message">
     {{ errorMessage }}
+
+    <button
+      *ngIf="worldCupNotReady"
+      class="quick-option-btn quick-option-btn-primary error-action-btn"
+      (click)="goToSimulateFinal()">
+      Ir a Simular Final
+    </button>
   </div>
 
 </section>
