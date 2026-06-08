@@ -80,7 +80,6 @@ export class FinalChatPageComponent implements OnInit {
 
         this.sending = false;
       },
-
       error: () => {
         this.errorMessage = 'No se pudo cambiar la estrategia.';
         this.sending = false;
@@ -100,7 +99,6 @@ export class FinalChatPageComponent implements OnInit {
 
         this.sending = false;
       },
-
       error: () => {
         this.errorMessage = 'No se pudo cambiar la formación.';
         this.sending = false;

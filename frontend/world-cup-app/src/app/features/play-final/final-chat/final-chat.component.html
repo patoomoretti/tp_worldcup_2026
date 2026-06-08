@@ -85,7 +85,6 @@
     </div>
 
     <!-- PANEL DERECHO -->
-
     <div class="final-chat-right" *ngIf="data">
 
       <div class="match-summary-card">
@@ -99,6 +98,8 @@
           <strong>{{ data.score }}</strong>
           {{ data.opponentName }}
         </div>
+
+        <h4 class="summary-section-title">Datos del partido</h4>
 
         <div class="summary-item">
           <span>Zona:</span>
@@ -116,14 +117,11 @@
         </div>
 
         <div class="summary-item">
-          <span>Estrategia:</span>
-          <strong>{{ translateStrategy(data.teamStrategy) }}</strong>
+          <span>Resultado:</span>
+          <strong>{{ translateResult(data.result) }}</strong>
         </div>
 
-        <div class="summary-item">
-          <span>Formación:</span>
-          <strong>{{ data.teamFormation }}</strong>
-        </div>
+        <h4 class="summary-section-title">Mi equipo</h4>
 
         <div class="summary-item">
           <span>DT:</span>
@@ -136,28 +134,13 @@
         </div>
 
         <div class="summary-item">
-          <span>DT rival:</span>
-          <strong>{{ data.opponentCoachName }}</strong>
+          <span>Estrategia:</span>
+          <strong>{{ translateStrategy(data.teamStrategy) }}</strong>
         </div>
 
         <div class="summary-item">
-          <span>Perfil DT rival:</span>
-          <strong>{{ translateProfile(data.opponentCoachProfile) }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Estrategia rival:</span>
-          <strong>{{ translateStrategy(data.opponentStrategy) }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Formación rival:</span>
-          <strong>{{ translateFormation(data.opponentFormation) }}</strong>
-        </div>
-
-        <div class="summary-item">
-          <span>Resultado:</span>
-          <strong>{{ translateResult(data.result) }}</strong>
+          <span>Formación:</span>
+          <strong>{{ data.teamFormation }}</strong>
         </div>
 
         <div class="tactic-section" *ngIf="!data.isFinished">
@@ -213,6 +196,29 @@
             </button>
           </div>
         </div>
+
+        <h4 class="summary-section-title">Rival</h4>
+
+        <div class="summary-item">
+          <span>DT rival:</span>
+          <strong>{{ data.opponentCoachName }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Perfil DT rival:</span>
+          <strong>{{ translateProfile(data.opponentCoachProfile) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Estrategia rival:</span>
+          <strong>{{ translateStrategy(data.opponentStrategy) }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Formación rival:</span>
+          <strong>{{ translateFormation(data.opponentFormation) }}</strong>
+        </div>
+
       </div>
 
     </div>
