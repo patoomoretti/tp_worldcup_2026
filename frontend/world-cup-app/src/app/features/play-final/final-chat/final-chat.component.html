@@ -179,19 +179,21 @@
 
 
   <!-- PANEL IZQUIERDO INFERIOR -->
-  <div *ngIf="sending && data" class="action-message">
-    Enviando jugada...
-  </div>
+  <div>
+    <div *ngIf="sending && data" class="action-message">
+      Enviando jugada...
+    </div>
 
-  <div *ngIf="errorMessage" class="error-message">
-    {{ errorMessage }}
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
 
-    <button
-      *ngIf="worldCupNotReady"
-      class="quick-option-btn quick-option-btn-primary error-action-btn"
-      (click)="goToSimulateFinal()">
-      Ir a Simular Final
-    </button>
+      <button
+        *ngIf="worldCupNotReady"
+        class="quick-option-btn quick-option-btn-primary error-action-btn"
+        (click)="goToSimulateFinal()">
+        Ir a Simular Final
+      </button>
+    </div>
   </div>
 
 </section>
