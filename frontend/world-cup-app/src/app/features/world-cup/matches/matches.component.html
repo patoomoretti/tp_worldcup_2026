@@ -9,5 +9,32 @@
     No hay partidos para mostrar.
   </p>
 
-  <pre *ngIf="!pageState.loading && !pageState.errorMessage && pageState.matches.length > 0">{{ pageState.matches | json }}</pre>
+  <ul class="match-list"
+      *ngIf="!pageState.loading && !pageState.errorMessage && pageState.matches.length > 0">
+    <li *ngFor="let match of pageState.matches">
+      <article class="match-card">
+        <header>
+          <span>{{ match.matchCode }}</span>
+          <span>{{ match.stageLabel }}</span>
+          <span class="group" *ngIf="match.groupName">{{ match.groupName }}</span>
+        </header>
+
+        <p class="teams">
+          <strong>{{ match.homeTeamName }}</strong>
+          <span>{{ match.scoreLabel }}</span>
+          <strong>{{ match.awayTeamName }}</strong>
+        </p>
+
+        <p *ngIf="match.penaltyLabel">{{ match.penaltyLabel }}</p>
+        <p>{{ match.resolutionLabel }}</p>
+
+        <p *ngIf="match.playerOfMatchName">
+          Jugador del partido: {{ match.playerOfMatchName }}
+        </p>
+
+        <p *ngIf="match.goalsSummary">Goles: {{ match.goalsSummary }}</p>
+        <p *ngIf="match.cardsSummary">Tarjetas: {{ match.cardsSummary }}</p>
+      </article>
+    </li>
+  </ul>
 </section>

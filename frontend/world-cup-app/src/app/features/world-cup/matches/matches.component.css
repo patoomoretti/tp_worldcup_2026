@@ -1,1 +1,45 @@
+.match-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
 
+.match-card {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text-primary);
+}
+
+.match-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.match-card header {
+  display: flex;
+}
+
+.match-card header span {
+  margin-right: 8px;
+}
+
+.match-card header .group {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.match-card .teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.match-card p strong,
+.match-card p span {
+  margin-right: 6px;
+}
