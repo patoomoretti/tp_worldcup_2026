@@ -1,13 +1,8 @@
 <section class="card">
 
-  <div class="card-header">
-    <span class="card-title">Jugar la final</span>
-  </div>
-
   <div class="final-chat-layout">
 
     <!-- PANEL IZQUIERDO -->
-
     <div class="final-chat-left">
 
       <div *ngIf="!data && !sending && !errorMessage && !worldCupNotReady" class="action-message">
@@ -15,9 +10,7 @@
       </div>
 
       <div *ngIf="!data && !sending" class="quick-options-list">
-        <button
-          class="quick-option-btn quick-option-btn-primary"
-          (click)="startFinal()">
+        <button class="quick-option-btn quick-option-btn-primary"  (click)="startFinal()">
           Comenzar final
         </button>
       </div>
@@ -30,42 +23,25 @@
 
         <div class="messages-container">
 
-          <div
-            class="message"
-            *ngFor="let message of data.messageItems">
+          <div  class="message" *ngFor="let message of data.messageItems">
             <strong>{{ message.minute }}'</strong>
             {{ message.text }}
           </div>
-
         </div>
 
         <div class="chat-input-row" *ngIf="data && !data.isFinished">
-          <input
-            class="chat-input"
-            type="text"
-            placeholder="Escribí una acción..."
-            disabled/>
-          <button
-            class="quick-option-btn quick-option-btn-primary"
-            disabled>
+          <input  class="chat-input" type="text" placeholder="Escribí una acción..." disabled/>
+          <button class="quick-option-btn quick-option-btn-primary" disabled>
             Enviar
           </button>
         </div>
         
-        <div
-          class="action-message"
-          *ngIf="data.options && data.options.length > 0 && !data.isFinished">
+        <div class="action-message" *ngIf="data.options && data.options.length > 0 && !data.isFinished">
           Elegí una opción:
         </div>
 
-        <div
-          class="quick-options-list"
-          *ngIf="data.options && data.options.length > 0 && !data.isFinished">
-          <button
-            *ngFor="let option of data.options"
-            class="quick-option-btn quick-option-btn-primary"
-            (click)="play(option.index)"
-            [disabled]="sending">
+        <div class="quick-options-list" *ngIf="data.options && data.options.length > 0 && !data.isFinished">
+          <button *ngFor="let option of data.options" class="quick-option-btn quick-option-btn-primary" (click)="play(option.index)" [disabled]="sending">
             {{ option.label }}
           </button>
         </div>
@@ -88,7 +64,6 @@
     <div class="final-chat-right" *ngIf="data">
 
       <div class="match-summary-card">
-
         <h3 class="summary-title">
           Estado del partido
         </h3>
@@ -144,57 +119,36 @@
         </div>
 
         <div class="tactic-section" *ngIf="!data.isFinished">
-          <h4 class="tactic-title">Cambiar estrategia</h4>
 
-          <div class="quick-options-list">
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeStrategy('ATTACK')"
-              [disabled]="sending">
-              Ofensiva
-            </button>
+          <h4 class="tactic-title">Estrategia</h4>
 
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeStrategy('BALANCED')"
-              [disabled]="sending">
-              Equilibrado
-            </button>
+          <select
+            class="tactic-select"
+            [value]="data.teamStrategy"
+            (change)="changeStrategy($any($event.target).value)">
 
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeStrategy('DEFENSE')"
-              [disabled]="sending">
-              Defensiva
-            </button>
-          </div>
+            <option value="ATTACK">Ofensiva</option>
+            <option value="BALANCED">Equilibrado</option>
+            <option value="DEFENSE">Defensiva</option>
+            <option value="COUNTER_ATTACK">Contraataque</option>
+            <option value="POSSESSION">Posesión</option>
+            <option value="PENALTIES">Penales</option>
+          </select>
         </div>
 
         <div class="tactic-section" *ngIf="!data.isFinished">
-          <h4 class="tactic-title">Cambiar formación</h4>
-
-          <div class="quick-options-list">
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeFormation('4-3-3')"
-              [disabled]="sending">
-              4-3-3
-            </button>
-
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeFormation('4-4-2')"
-              [disabled]="sending">
-              4-4-2
-            </button>
-
-            <button
-              class="quick-option-btn quick-option-btn-accent"
-              (click)="changeFormation('5-3-2')"
-              [disabled]="sending">
-              5-3-2
-            </button>
-          </div>
+          <h4 class="tactic-title">Formación</h4>
+          <select class="tactic-select" [value]="data.teamFormation" (change)="changeFormation($any($event.target).value)">
+            <option value="4-3-3">4-3-3</option>
+            <option value="4-4-2">4-4-2</option>
+            <option value="4-2-3-1">4-2-3-1</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="3-4-3">3-4-3</option>
+            <option value="4-1-4-1">4-1-4-1</option>
+            <option value="4-5-1">4-5-1</option>
+            <option value="5-3-2">5-3-2</option>
+            <option value="5-4-1">5-4-1</option>
+          </select>
         </div>
 
         <h4 class="summary-section-title">Rival</h4>
@@ -220,11 +174,11 @@
         </div>
 
       </div>
-
     </div>
-
   </div>
 
+
+  <!-- PANEL IZQUIERDO INFERIOR -->
   <div *ngIf="sending && data" class="action-message">
     Enviando jugada...
   </div>

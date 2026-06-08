@@ -253,9 +253,25 @@
 }
 
 .tactic-section {
+  color: black;
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid rgba(136, 151, 189, 0.16);
+}
+
+.tactic-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(136, 151, 189, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.tactic-select option {
+  background-color: #252b47;
+  color: #ffffff;
 }
 
 .tactic-title {
