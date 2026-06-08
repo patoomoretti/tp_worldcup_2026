@@ -295,6 +295,42 @@
   padding: 6px 12px;
 }
 
+.chat-action-box {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.chat-action-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 40, 85, 0.25);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.chat-action-input:focus {
+  outline: none;
+  border-color: #00843d;
+  box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.12);
+}
+
+.chat-action-button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #00843d;
+  color: white;
+}
+
+.chat-action-button:disabled,
+.chat-action-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
   .final-chat-layout {
     flex-direction: column;
