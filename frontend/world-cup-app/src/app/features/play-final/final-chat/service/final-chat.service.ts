@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs';
+import { Router } from '@angular/router';
 import { FinalChatApiResponse } from '../model/final-chat-api.interface';
 import { environment } from '../../../../../environments/environment';
 
@@ -13,7 +14,7 @@ export class FinalChatService {
 
   startFinal() {
     return this.http
-      .post<any>(this.startUrl, {})
+      .post<{ success: boolean; data: FinalChatApiResponse;}>(this.startUrl, {})
       .pipe(
         map((response) => {
           if (!response.success || !response.data) {
