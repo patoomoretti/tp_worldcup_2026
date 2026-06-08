@@ -214,6 +214,21 @@
   border-bottom: none;
 }
 
+.summary-section-title {
+  margin: 16px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(136, 151, 189, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-section-title:first-of-type {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: none;
+}
+
 .chat-input-row {
   display: flex;
   gap: 8px;
