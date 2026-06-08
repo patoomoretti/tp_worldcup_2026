@@ -1,6 +1,60 @@
 <section class="card">
   <div class="card-header">
-    <span class="card-title">Estadísticas y premios</span>
+    <span class="card-title">Estadísticas y Premios</span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <!-- Estado: cargando -->
+  <p *ngIf="pageState.loading">Cargando estadísticas...</p>
+
+  <!-- Estado: error -->
+  <p *ngIf="!pageState.loading && pageState.errorMessage">
+    {{ pageState.errorMessage }}
+  </p>
+
+  <!-- Estado: sin datos (el mundial no terminó todavía) -->
+  <p *ngIf="!pageState.loading && !pageState.errorMessage && pageState.showNoDataState">
+    Las estadísticas estarán disponibles una vez que se dispute la final del mundial.
+  </p>
+
+  <!-- Estado: datos disponibles -->
+  <div *ngIf="!pageState.loading && !pageState.errorMessage && !pageState.showNoDataState">
+
+    <h3>Estadísticas del torneo</h3>
+    <ul>
+      <li>Partidos jugados: {{ pageState.totalMatches }}</li>
+      <li>Goles totales: {{ pageState.totalGoals }}</li>
+      <li>Promedio de goles por partido: {{ pageState.avgGoalsPerMatch }}</li>
+      <li>Tarjetas amarillas: {{ pageState.totalYellowCards }}</li>
+      <li>Tarjetas rojas: {{ pageState.totalRedCards }}</li>
+    </ul>
+
+    <h3>Podio</h3>
+    <ul>
+      <li *ngFor="let item of pageState.podium">
+        {{ item.medal }} {{ item.placeLabel }}: {{ item.teamName }}
+      </li>
+    </ul>
+
+    <h3>Top Goleadores</h3>
+    <ul>
+      <li *ngFor="let scorer of pageState.topScorers">
+        {{ scorer.rank }}. {{ scorer.playerName }} ({{ scorer.teamName }}) — {{ scorer.value }} goles
+      </li>
+    </ul>
+
+    <h3>Top Asistentes</h3>
+    <ul>
+      <li *ngFor="let assist of pageState.topAssists">
+        {{ assist.rank }}. {{ assist.playerName }} ({{ assist.teamName }}) — {{ assist.value }} asistencias
+      </li>
+    </ul>
+
+    <h3>Premios Individuales</h3>
+    <ul>
+      <li *ngFor="let award of pageState.awards">
+        {{ award.icon }} <strong>{{ award.title }}</strong>: {{ award.winnerName }} ({{ award.teamName }}) — {{ award.reason }}
+      </li>
+    </ul>
+
+  </div>
 </section>

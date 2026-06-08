@@ -28,6 +28,7 @@ export interface StatsAwardItem {
 }
 
 export interface WorldCupStatsApiResponse {
+  worldCupEnded: boolean;
   teamId: string;
   lang: 'es' | 'en';
   worldCupId: string | null;
