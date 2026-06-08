@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FinalChatService } from './service/final-chat.service';
 import { FinalChatApiResponse } from './model/final-chat-api.interface';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-final-chat-page',
@@ -16,7 +17,10 @@ export class FinalChatPageComponent implements OnInit {
   errorMessage = '';
   worldCupNotReady = false;
 
-  constructor(private finalChatService: FinalChatService) {}
+  constructor(
+    private finalChatService: FinalChatService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {}
 
@@ -143,8 +147,8 @@ export class FinalChatPageComponent implements OnInit {
   translateProfile(profile: string): string {
     const profiles: Record<string, string> = {
       BALANCED: 'Equilibrado',
-      AGGRESSIVE: 'Agresivo',
-      PRAGMATIC: 'Pragmático',
+      AGGRESSIVE: 'Ofensivo',
+      PRAGMATIC: 'Eficaz',
       DEFENSIVE: 'Defensivo',
     };
 
@@ -159,5 +163,9 @@ export class FinalChatPageComponent implements OnInit {
     };
 
     return result ? results[result] || result : 'En juego';
+  }
+
+  goToSimulateFinal(): void {
+    this.router.navigate(['/world-cup/simulate']);
   }
 }
