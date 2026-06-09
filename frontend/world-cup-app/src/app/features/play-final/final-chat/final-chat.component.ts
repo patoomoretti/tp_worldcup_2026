@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FinalChatService } from './service/final-chat.service';
 import { FinalChatApiResponse } from './model/final-chat-api.interface';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-final-chat-page',
@@ -16,26 +17,44 @@ export class FinalChatPageComponent implements OnInit {
   errorMessage = '';
   worldCupNotReady = false;
 
-  constructor(private finalChatService: FinalChatService) {}
+  chatActionText = '';
+
+  private readonly actionKeywords: Record<string, string[]> = {
+    ATTACK: ['atacar', 'ataque', 'ir al ataque'],
+    HOLD: ['aguantar', 'mantener', 'pausar', 'esperar'],
+    PRESS: ['presionar', 'presion', 'apretar'],
+    LONG_PASS: ['pase largo', 'pelotazo'],
+    SHOOT: ['patear', 'rematar', 'tirar', 'disparar'],
+    PASS: ['pasar', 'pase', 'tocar'],
+    DRIBBLE: ['gambetear', 'gambeta', 'encarar'],
+    CROSS: ['centro', 'centrar', 'tirar centro'],
+    DEFEND: ['defender', 'defensa', 'replegar'],
+    TACKLE: ['barrida', 'quitar', 'barrer', 'entrada'],
+    BLOCK: ['cerrar', 'bloquear', 'tapar'],
+
+    LEFT: ['izquierda', 'lado izquierdo'],
+    RIGHT: ['derecha', 'lado derecho'],
+    CENTER: ['por el centro', 'medio', 'centro cancha'],
+
+    PICAR: ['picar', 'pinchar', 'vaselina'],
+
+    DIVE_LEFT: ['tirarse izquierda', 'volar izquierda'],
+    DIVE_RIGHT: ['tirarse derecha', 'volar derecha'],
+    STAY_CENTER: ['quedarse centro', 'quedarse parado', 'centro arco'],
+
+    WAIT: ['espero', 'esperar', 'aguardar'],
+
+    RESTART_MATCH: ['reanudar', 'reiniciar', 'nuevo partido'],
+
+    QUIT_MATCH: ['salir', 'abandonar', 'rendirse'],
+  };
+
+  constructor(
+    private finalChatService: FinalChatService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {}
-
-  play(selectedOption: number): void {
-    this.sending = true;
-    this.errorMessage = '';
-
-    this.finalChatService.play(selectedOption).subscribe({
-      next: (response: FinalChatApiResponse) => {
-        this.data = response;
-        this.sending = false;
-      },
-
-      error: () => {
-        this.errorMessage = 'No se pudo jugar la final.';
-        this.sending = false;
-      },
-    });
-  }
 
   startFinal(): void {
     this.sending = true;
@@ -54,6 +73,76 @@ export class FinalChatPageComponent implements OnInit {
         this.sending = false;
       },
     });
+  }
+
+  play(selectedOption: number): void {
+    this.sending = true;
+    this.errorMessage = '';
+
+    this.finalChatService.play(selectedOption).subscribe({
+      next: (response: FinalChatApiResponse) => {
+        this.data = response;
+        this.sending = false;
+      },
+
+      error: () => {
+        this.errorMessage = 'No se pudo jugar la final.';
+        this.sending = false;
+      },
+    });
+  }
+
+  sendChatAction(): void {
+  const text = this.chatActionText.trim();
+
+  if (!text) {
+    this.errorMessage = 'Escribí una acción para continuar el partido.';
+    return;
+  }
+
+  const action = this.detectActionFromText(text);
+
+  if (!action) {
+    this.errorMessage =
+      'No entendí la acción. Probá con patear, pasar, gambetear, defender o presionar.';
+    return;
+  }
+
+  const availableOption = this.data?.options.find(
+    (option) => option.action === action,
+  );
+
+  if (!availableOption) {
+    this.errorMessage =
+      'Esa acción no está disponible en este momento. Elegí una de las opciones del turno.';
+    return;
+  }
+
+  this.chatActionText = '';
+  this.play(availableOption.index);
+}
+
+  private detectActionFromText(text: string): string | null {
+    const normalizedText = this.normalizeText(text);
+
+    for (const [action, keywords] of Object.entries(this.actionKeywords)) {
+      const hasKeyword = keywords.some((keyword) =>
+        normalizedText.includes(this.normalizeText(keyword)),
+      );
+
+      if (hasKeyword) {
+        return action;
+      }
+    }
+
+    return null;
+  }
+
+  private normalizeText(text: string): string {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
   }
 
   restartFinal(): void {
@@ -76,7 +165,6 @@ export class FinalChatPageComponent implements OnInit {
 
         this.sending = false;
       },
-
       error: () => {
         this.errorMessage = 'No se pudo cambiar la estrategia.';
         this.sending = false;
@@ -96,7 +184,6 @@ export class FinalChatPageComponent implements OnInit {
 
         this.sending = false;
       },
-
       error: () => {
         this.errorMessage = 'No se pudo cambiar la formación.';
         this.sending = false;
@@ -143,8 +230,8 @@ export class FinalChatPageComponent implements OnInit {
   translateProfile(profile: string): string {
     const profiles: Record<string, string> = {
       BALANCED: 'Equilibrado',
-      AGGRESSIVE: 'Agresivo',
-      PRAGMATIC: 'Pragmático',
+      AGGRESSIVE: 'Ofensivo',
+      PRAGMATIC: 'Eficaz',
       DEFENSIVE: 'Defensivo',
     };
 
@@ -159,5 +246,9 @@ export class FinalChatPageComponent implements OnInit {
     };
 
     return result ? results[result] || result : 'En juego';
+  }
+
+  goToSimulateFinal(): void {
+    this.router.navigate(['/world-cup/simulate']);
   }
 }

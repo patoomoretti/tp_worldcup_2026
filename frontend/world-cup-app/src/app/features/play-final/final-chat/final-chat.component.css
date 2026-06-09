@@ -94,9 +94,10 @@
 
 .quick-option-btn {
   width: auto;
-  border-radius: 12px;
+  border-radius: 20px;
   border-width: 1px;
-  padding: 8px 14px;
+  padding: 10px 16px;
+  min-height: 38px;
   font-weight: 700;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -106,8 +107,8 @@
 }
 
 .quick-option-btn-primary:hover:not(:disabled) {
-  background: rgba(95, 148, 204, 0.25);
-  border-color: rgba(120, 178, 242, 0.52);
+  background: rgba(0, 128, 0, 0.18);
+  border-color: rgba(255, 215, 0, 0.35);
   color: #d4e9ff;
 }
 
@@ -139,14 +140,14 @@
   display: grid;
   gap: 10px;
   margin: 16px 0;
-  max-height: 420px;
+  max-height: 520px;
   overflow-y: auto;
   padding-right: 4px;
 }
 
 .message {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
   background: rgba(120, 132, 164, 0.14);
   border: 1px solid rgba(136, 151, 189, 0.24);
   color: var(--text-primary);
@@ -154,7 +155,8 @@
 }
 
 .action-message {
-  margin-top: 12px;
+  margin-top: 16px;
+  margin-bottom: 8px;
   font-size: 13px;
   color: var(--text-primary);
   opacity: 0.9;
@@ -195,7 +197,8 @@
 .summary-score {
   margin-bottom: 14px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .summary-item {
@@ -209,6 +212,21 @@
 
 .summary-item:last-child {
   border-bottom: none;
+}
+
+.summary-section-title {
+  margin: 16px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(136, 151, 189, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-section-title:first-of-type {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: none;
 }
 
 .chat-input-row {
@@ -231,13 +249,29 @@
   margin-top: 14px;
   font-size: 16px;
   font-weight: 700;
-  color: #d4e9ff;
+  color: #ffd700;
 }
 
 .tactic-section {
-  margin-top: 12px;
-  padding-top: 10px;
+  color: black;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid rgba(136, 151, 189, 0.16);
+}
+
+.tactic-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(136, 151, 189, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.tactic-select option {
+  background-color: #252b47;
+  color: #ffffff;
 }
 
 .tactic-title {
@@ -245,6 +279,56 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--text-primary);
+}
+
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.error-action-btn {
+  margin-left: 12px;
+  margin-top: 8px;
+  padding: 6px 12px;
+}
+
+.chat-action-box {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.chat-action-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 40, 85, 0.25);
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.chat-action-input:focus {
+  outline: none;
+  border-color: #00843d;
+  box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.12);
+}
+
+.chat-action-button {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #006B3F;
+  color: white;
+}
+
+.chat-action-button:disabled,
+.chat-action-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 @media (max-width: 900px) {

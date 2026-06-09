@@ -20,7 +20,7 @@ export class PlayFinalService {
   }
 
   async play(selectedOption: number) {
-    const response = await fetch('http://localhost:5101/worldCup/match/play?lang=es', {
+    const response = await fetch('http://localhost:5101/worldCup/match/play', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -37,36 +37,42 @@ export class PlayFinalService {
   }
 
   async changeStrategy(strategy: string) {
-    const response = await fetch('http://localhost:5101/worldCup/match/select-strategy?lang=es', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+    const response = await fetch(
+      'http://localhost:5101/worldCup/match/select-strategy',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          teamId: 'aus',
+          strategy,
+          lang: 'es',
+        }),
       },
-      body: JSON.stringify({
-        strategy,
-        lang: 'es',
-      }),
-    });
+    );
 
     const data = await response.json();
-
     return data;
   }
 
   async changeFormation(formation: string) {
-    const response = await fetch('http://localhost:5101/worldCup/match/select-formation?lang=es', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+    const response = await fetch(
+      'http://localhost:5101/worldCup/match/select-formation',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          teamId: 'aus',
+          formation,
+          lang: 'es',
+        }),
       },
-      body: JSON.stringify({
-        formation,
-        lang: 'es',
-      }),
-    });
+    );
 
     const data = await response.json();
-    
     return data;
   }
 }
