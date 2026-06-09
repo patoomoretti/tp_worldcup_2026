@@ -158,7 +158,20 @@
 
       <div class="team-rating-chart">
         <div class="team-rating-column" *ngFor="let rating of teamRatingMetrics">
-          <strong class="team-rating-value">{{ rating.value }}</strong>
+          <div class="team-rating-value-row">
+            <strong class="team-rating-value">{{ rating.value }}</strong>
+
+            <span
+              *ngIf="rating.delta !== 0"
+              class="team-rating-delta-badge"
+              [ngClass]="{
+                'team-rating-delta-positive': rating.delta > 0,
+                'team-rating-delta-negative': rating.delta < 0
+              }"
+            >
+              {{ rating.delta > 0 ? '+' : '' }}{{ rating.delta }}
+            </span>
+          </div>
 
           <div class="team-rating-vertical-track">
             <div
@@ -168,6 +181,13 @@
           </div>
 
           <span class="team-rating-label">{{ rating.label }}</span>
+
+          <span
+            *ngIf="rating.delta !== 0"
+            class="team-rating-base-value"
+          >
+            Base: {{ rating.baseValue }}
+          </span>
         </div>
       </div>
     </article>
