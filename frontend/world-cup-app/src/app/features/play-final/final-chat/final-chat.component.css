@@ -94,7 +94,7 @@
 
 .quick-option-btn {
   width: auto;
-  border-radius: 12px;
+  border-radius: 20px;
   border-width: 1px;
   padding: 10px 16px;
   min-height: 38px;
@@ -305,7 +305,7 @@
   flex: 1;
   padding: 10px 12px;
   border: 1px solid rgba(0, 40, 85, 0.25);
-  border-radius: 10px;
+  border-radius: 20px;
   font-size: 14px;
 }
 
@@ -317,11 +317,11 @@
 
 .chat-action-button {
   border: none;
-  border-radius: 10px;
+  border-radius: 20px;
   padding: 10px 16px;
   font-weight: 700;
   cursor: pointer;
-  background: #00843d;
+  background: #006B3F;
   color: white;
 }
 
