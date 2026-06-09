@@ -28,13 +28,6 @@
             {{ message.text }}
           </div>
         </div>
-
-        <div class="chat-input-row" *ngIf="data && !data.isFinished">
-          <input  class="chat-input" type="text" placeholder="Escribí una acción..." disabled/>
-          <button class="quick-option-btn quick-option-btn-primary" disabled>
-            Enviar
-          </button>
-        </div>
         
         <div class="action-message" *ngIf="data.options && data.options.length > 0 && !data.isFinished">
           Elegí una opción:
@@ -43,6 +36,20 @@
         <div class="quick-options-list" *ngIf="data.options && data.options.length > 0 && !data.isFinished">
           <button *ngFor="let option of data.options" class="quick-option-btn quick-option-btn-primary" (click)="play(option.index)" [disabled]="sending">
             {{ option.label }}
+          </button>
+        </div>
+
+        <div class="chat-action-box" *ngIf="data && !data.isFinished">
+          <input type="text"
+          class="chat-action-input"
+          placeholder="Ej: quiero patear al arco..."
+          [(ngModel)]="chatActionText" (keyup.enter)="sendChatAction()"
+          [disabled]="sending"/>
+          <button type="button"
+          class="chat-action-button"
+          (click)="sendChatAction()"
+          [disabled]="sending">
+            Enviar
           </button>
         </div>
 
