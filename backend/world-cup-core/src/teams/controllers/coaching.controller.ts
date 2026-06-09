@@ -6,6 +6,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
 import { AbstractController } from '../../basic/abstract.controller';
 import { CoachingService } from '../services/coaching.service';
 
@@ -14,6 +15,8 @@ class UpdateCoachingStrategyRequestDto {
     example: 'ATTACK',
     description: 'Selected strategy to apply to the current team.',
   })
+  @IsString()
+  @IsNotEmpty()
   strategy: string;
 }
 
@@ -22,6 +25,8 @@ class UpdateCoachingFormationRequestDto {
     example: '4-3-3',
     description: 'Selected formation to apply to the current team.',
   })
+  @IsString()
+  @IsNotEmpty()
   formation: string;
 }
 
