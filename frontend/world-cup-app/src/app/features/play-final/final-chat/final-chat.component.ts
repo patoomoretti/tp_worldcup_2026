@@ -93,34 +93,34 @@ export class FinalChatPageComponent implements OnInit {
   }
 
   sendChatAction(): void {
-  const text = this.chatActionText.trim();
+    const text = this.chatActionText.trim();
 
-  if (!text) {
-    this.errorMessage = 'Escribí una acción para continuar el partido.';
-    return;
+    if (!text) {
+      this.errorMessage = 'Escribí una acción para continuar el partido.';
+      return;
+    }
+
+    const action = this.detectActionFromText(text);
+
+    if (!action) {
+      this.errorMessage =
+        'No entendí la acción. Probá con patear, pasar, gambetear, defender o presionar.';
+      return;
+    }
+
+    const availableOption = this.data?.options.find(
+      (option) => option.action === action,
+    );
+
+    if (!availableOption) {
+      this.errorMessage =
+        'Esa acción no está disponible en este momento. Elegí una de las opciones del turno.';
+      return;
+    }
+
+    this.chatActionText = '';
+    this.play(availableOption.index);
   }
-
-  const action = this.detectActionFromText(text);
-
-  if (!action) {
-    this.errorMessage =
-      'No entendí la acción. Probá con patear, pasar, gambetear, defender o presionar.';
-    return;
-  }
-
-  const availableOption = this.data?.options.find(
-    (option) => option.action === action,
-  );
-
-  if (!availableOption) {
-    this.errorMessage =
-      'Esa acción no está disponible en este momento. Elegí una de las opciones del turno.';
-    return;
-  }
-
-  this.chatActionText = '';
-  this.play(availableOption.index);
-}
 
   private detectActionFromText(text: string): string | null {
     const normalizedText = this.normalizeText(text);
@@ -216,7 +216,7 @@ export class FinalChatPageComponent implements OnInit {
       ATTACK: 'Ofensivo',
       BALANCED: 'Equilibrado',
       DEFENSE: 'Defensivo',
-      COUNTER_ATTACK: 'Contraataque',
+      COUNTER_ATTACK: 'Contrataque',
       POSSESSION: 'Posesivo',
     };
 
