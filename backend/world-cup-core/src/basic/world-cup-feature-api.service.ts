@@ -10,6 +10,7 @@ import type {
   TeamCatalogApiItem,
   TeamStatsApiResponse,
 } from '../world-cup/services/model/simulation-service.interface';
+import type { MatchApiItem } from '../world-cup/services/model/matches-service.interface';
 
 @Injectable()
 export class WorldCupFeatureApiService extends AbstractBaseService {
@@ -72,8 +73,8 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
     });
   }
 
-  public async getCurrentMatches(stage?: string, lang?: string): Promise<unknown[]> {
-    return this.getEndpointData<unknown[]>('/world-cup/current/matches', {
+  public async getCurrentMatches(stage?: string, lang?: string): Promise<MatchApiItem[]> {
+    return this.getEndpointData<MatchApiItem[]>('/world-cup/current/matches', {
       stage,
       lang: this.resolveLang(lang),
     });
