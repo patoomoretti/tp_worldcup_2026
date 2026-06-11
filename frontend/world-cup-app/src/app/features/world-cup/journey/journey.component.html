@@ -1,46 +1,82 @@
 <section class="card">
-  <div class="card-header">
-    <span class="card-title">Camino del equipo</span>
-  </div>
+  <header class="card-header">
+    <h2 class="card-title">Camino del equipo</h2>
+  </header>
 
-  <p *ngIf="pageState.loading">Cargando camino del equipo...</p>
+  <section *ngIf="pageState.loading" class="journey-state">
+    <p>Cargando camino del equipo...</p>
+  </section>
 
-  <p *ngIf="!pageState.loading && pageState.errorMessage">
-    {{ pageState.errorMessage }}
-  </p>
+  <section
+    *ngIf="!pageState.loading && pageState.errorMessage"
+    class="journey-state journey-state-error"
+  >
+    <p>{{ pageState.errorMessage }}</p>
+  </section>
 
-  <div *ngIf="!pageState.loading && pageState.showNoSimulationState">
-    <p>Primero tenes que simular un Mundial para ver el camino del equipo.</p>
-  </div>
+  <section
+    *ngIf="!pageState.loading && pageState.showNoSimulationState"
+    class="journey-state journey-state-empty"
+  >
+    <p>Primero tenés que simular un Mundial para ver el camino del equipo.</p>
+  </section>
 
-  <div *ngIf="!pageState.loading && pageState.journey">
-    <h3>{{ pageState.journey.teamName }}</h3>
+  <section
+    *ngIf="!pageState.loading && pageState.journey"
+    class="journey-content"
+  >
+    <header class="journey-summary">
+      <div>
+        <h3>{{ pageState.journey.teamName }}</h3>
+        <p>{{ pageState.journey.summary }}</p>
+      </div>
 
-    <p>{{ pageState.journey.summary }}</p>
+      <div class="journey-summary-stats">
+        <article class="journey-stat">
+          <span>Etapa alcanzada</span>
+          <strong>{{ pageState.journey.stageReachedLabel }}</strong>
+        </article>
 
-    <p>
-      Etapa alcanzada:
-      {{ pageState.journey.stageReachedLabel }}
-    </p>
+        <article class="journey-stat">
+          <span>Partidos jugados</span>
+          <strong>{{ pageState.journey.matchesPlayed }}</strong>
+        </article>
+      </div>
+    </header>
 
-    <p>
-      Partidos jugados:
-      {{ pageState.journey.matchesPlayed }}
-    </p>
+    <section class="journey-timeline">
+      <h3>Partidos del recorrido</h3>
 
-    <ul>
-      <li *ngFor="let match of pageState.journey.matches">
-        <strong> {{ match.stageLabel }}</strong>
+      <ul class="journey-match-list">
+        <li
+          *ngFor="let match of pageState.journey.matches"
+          class="journey-match"
+        >
+          <article class="journey-match-card">
+            <header class="journey-match-header">
+              <strong>{{ match.stageLabel }}</strong>
+            </header>
 
-        {{ match.opponentFlag }}
-        {{ match.opponentTeamName }}
+            <div class="journey-match-body">
+              <span class="journey-opponent"
+                >{{ match.opponentFlag }} {{ match.opponentTeamName }}</span
+              >
+              <strong class="journey-score">{{ match.scoreLabel }}</strong>
 
-        {{ match.scoreLabel }}
+              <span
+                class="journey-result"
+                [ngClass]="'journey-result-' + match.resultStyle.toLowerCase()"
+              >
+                {{ match.resultLabel }}
+              </span>
 
-        {{ match.resultLabel }}
-
-        {{ match.resolutionLabel }}
-      </li>
-    </ul>
-  </div>
+              <span class="journey-resolution">{{
+                match.resolutionLabel
+              }}</span>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </section>
 </section>
