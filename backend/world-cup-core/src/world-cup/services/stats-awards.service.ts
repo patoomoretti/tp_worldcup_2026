@@ -5,49 +5,73 @@ import { ApiErrorMappingRule, ApiErrorStatusMap, ErrorUtils } from '../../basic/
 import { WorldCupCoreErrorCode } from '../../basic/model/world-cup-core-error-code.enum';
 import { WorldCupFeatureApiService } from '../../basic/world-cup-feature-api.service';
 
-// ── Tipos de la WorldCupAPI ──────────────────────────────────────────────────
+// ── Tipos exactos que devuelve la WorldCupAPI ────────────────────────────────
 
-interface PodiumItemApi {
-  place: string;
-  placeLabel: string;
-  medal: string;
+interface PodiumTeamApi {
   teamId: string;
   teamName: string;
-  flag: string;
 }
 
-interface LeaderboardItemApi {
-  rank: number;
+interface PlayerStatApi {
   playerName: string;
   teamId: string;
   teamName: string;
-  teamFlag: string;
   value: number;
+}
+
+interface CardStatsApi {
+  totalYellowCards: number;
+  totalRedCards: number;
 }
 
 interface WorldCupStatsApiRaw {
   totalMatches: number;
   totalGoals: number;
   avgGoalsPerMatch: number;
-  totalYellowCards: number;
-  totalRedCards: number;
-  podium: PodiumItemApi[];
-  topScorers: LeaderboardItemApi[];
-  topAssists: LeaderboardItemApi[];
+  cards: CardStatsApi;
+  champion: PodiumTeamApi | null;
+  runnerUp: PodiumTeamApi | null;
+  thirdPlace: PodiumTeamApi | null;
+  fourthPlace: PodiumTeamApi | null;
+  topScorers: PlayerStatApi[];
+  topAssists: PlayerStatApi[];
 }
 
-interface AwardItemApi {
+interface AwardApi {
+  code: string;
+  winnerName: string;
+  teamId: string;
+  teamName: string;
+  reason: string;
+}
+
+// ── Tipos de la respuesta hacia el frontend ──────────────────────────────────
+
+export interface PodiumItem {
+  place: string;
+  placeLabel: string;
+  medal: string;
+  teamId: string;
+  teamName: string;
+}
+
+export interface LeaderboardItem {
+  rank: number;
+  playerName: string;
+  teamId: string;
+  teamName: string;
+  value: number;
+}
+
+export interface AwardItem {
   code: string;
   title: string;
   icon: string;
   winnerName: string;
   teamId: string;
   teamName: string;
-  teamFlag: string;
   reason: string;
 }
-
-// ── Tipo de respuesta hacia el frontend ─────────────────────────────────────
 
 export interface StatsAwardsResponse {
   worldCupEnded: boolean;
@@ -59,11 +83,22 @@ export interface StatsAwardsResponse {
   avgGoalsPerMatch: number;
   totalYellowCards: number;
   totalRedCards: number;
-  podium: PodiumItemApi[];
-  topScorers: LeaderboardItemApi[];
-  topAssists: LeaderboardItemApi[];
-  awards: AwardItemApi[];
+  podium: PodiumItem[];
+  topScorers: LeaderboardItem[];
+  topAssists: LeaderboardItem[];
+  awards: AwardItem[];
 }
+
+// ── Mapeo de códigos de premio a título e ícono ──────────────────────────────
+
+const AWARD_META: Record<string, { title: string; icon: string }> = {
+  GOLDEN_BALL:      { title: 'Balón de Oro',     icon: '🏆' },
+  GOLDEN_BOOT:      { title: 'Bota de Oro',       icon: '👟' },
+  GOLDEN_GLOVE:     { title: 'Guante de Oro',     icon: '🧤' },
+  FAIR_PLAY:        { title: 'Fair Play',          icon: '🤝' },
+  BEST_YOUNG_PLAYER:{ title: 'Mejor Jugador Joven', icon: '⭐' },
+  PLAYER_OF_MATCH:  { title: 'Jugador del Torneo', icon: '🌟' },
+};
 
 // ── Mapeo de errores ─────────────────────────────────────────────────────────
 
@@ -102,25 +137,21 @@ export class StatsAwardsService extends AbstractBaseService {
     const teamId = this.getCurrentTeamId();
 
     try {
-      // 1. Verificamos el estado del mundial
       const current = await this.worldCupFeatureApiService.getCurrentWorldCup(resolvedLang);
       const worldCupStatus = ((current as any)?.status ?? '').trim().toUpperCase();
       const worldCupId = (current as any)?.worldCupId ?? null;
-      const worldCupEnded = worldCupStatus === 'ENDED';
 
-      // 2. Si no terminó, devolvemos respuesta vacía (el front muestra placeholder)
-      if (!worldCupEnded) {
+      if (worldCupStatus !== 'ENDED') {
         return this.buildEmptyResponse(teamId, resolvedLang, worldCupId);
       }
 
-      // 3. Si terminó, pedimos stats y awards en paralelo
-      const [stats, awards] = await Promise.all([
+      const [rawStats, rawAwards] = await Promise.all([
         this.worldCupFeatureApiService.getCurrentWorldCupStats(resolvedLang),
         this.worldCupFeatureApiService.getCurrentWorldCupAwards(resolvedLang),
       ]);
 
-      const s = stats as WorldCupStatsApiRaw;
-      const a = (awards ?? []) as AwardItemApi[];
+      const s = rawStats as WorldCupStatsApiRaw;
+      const a = (rawAwards ?? []) as AwardApi[];
 
       return {
         worldCupEnded: true,
@@ -130,12 +161,12 @@ export class StatsAwardsService extends AbstractBaseService {
         totalMatches: s?.totalMatches ?? 0,
         totalGoals: s?.totalGoals ?? 0,
         avgGoalsPerMatch: s?.avgGoalsPerMatch ?? 0,
-        totalYellowCards: s?.totalYellowCards ?? 0,
-        totalRedCards: s?.totalRedCards ?? 0,
-        podium: Array.isArray(s?.podium) ? s.podium : [],
-        topScorers: Array.isArray(s?.topScorers) ? s.topScorers : [],
-        topAssists: Array.isArray(s?.topAssists) ? s.topAssists : [],
-        awards: Array.isArray(a) ? a : [],
+        totalYellowCards: s?.cards?.totalYellowCards ?? 0,
+        totalRedCards: s?.cards?.totalRedCards ?? 0,
+        podium: this.buildPodium(s),
+        topScorers: this.buildLeaderboard(s?.topScorers),
+        topAssists: this.buildLeaderboard(s?.topAssists),
+        awards: this.buildAwards(a),
       };
     } catch (error) {
       ErrorUtils.mapWorldCupApiError(
@@ -146,11 +177,56 @@ export class StatsAwardsService extends AbstractBaseService {
     }
   }
 
-  private buildEmptyResponse(
-    teamId: string,
-    lang: string,
-    worldCupId: string | null,
-  ): StatsAwardsResponse {
+  // Convierte los 4 campos separados del podio en un array ordenado
+  private buildPodium(s: WorldCupStatsApiRaw): PodiumItem[] {
+    const entries: Array<{ place: string; placeLabel: string; medal: string; team: PodiumTeamApi | null }> = [
+      { place: 'CHAMPION',    placeLabel: 'Campeón',        medal: '🥇', team: s?.champion    ?? null },
+      { place: 'RUNNER_UP',   placeLabel: 'Subcampeón',     medal: '🥈', team: s?.runnerUp    ?? null },
+      { place: 'THIRD_PLACE', placeLabel: 'Tercer puesto',  medal: '🥉', team: s?.thirdPlace  ?? null },
+      { place: 'FOURTH_PLACE',placeLabel: 'Cuarto puesto',  medal: '4️⃣', team: s?.fourthPlace ?? null },
+    ];
+
+    return entries
+      .filter(e => e.team !== null)
+      .map(e => ({
+        place: e.place,
+        placeLabel: e.placeLabel,
+        medal: e.medal,
+        teamId: e.team!.teamId,
+        teamName: e.team!.teamName,
+      }));
+  }
+
+  // Agrega el rank (posición en el array, empieza en 1)
+  private buildLeaderboard(players: PlayerStatApi[]): LeaderboardItem[] {
+    if (!Array.isArray(players)) return [];
+    return players.map((p, index) => ({
+      rank: index + 1,
+      playerName: p.playerName,
+      teamId: p.teamId,
+      teamName: p.teamName,
+      value: p.value,
+    }));
+  }
+
+  // Agrega título e ícono según el code del premio
+  private buildAwards(awards: AwardApi[]): AwardItem[] {
+    if (!Array.isArray(awards)) return [];
+    return awards.map(a => {
+      const meta = AWARD_META[a.code] ?? { title: a.code, icon: '🏅' };
+      return {
+        code: a.code,
+        title: meta.title,
+        icon: meta.icon,
+        winnerName: a.winnerName,
+        teamId: a.teamId,
+        teamName: a.teamName,
+        reason: a.reason,
+      };
+    });
+  }
+
+  private buildEmptyResponse(teamId: string, lang: string, worldCupId: string | null): StatsAwardsResponse {
     return {
       worldCupEnded: false,
       worldCupId,

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatchStageCode } from './model/matches-api.interface';
 import { MatchesViewModel } from './model/matches-view-model.interface';
 import { MatchesService } from './service/matches.service';
 
@@ -17,5 +18,9 @@ export class MatchesPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.matchesService.initialize();
+  }
+
+  onStageChange(stage: MatchStageCode): void {
+    this.matchesService.setStage(stage);
   }
 }
