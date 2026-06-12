@@ -8,7 +8,7 @@ import { GroupsService } from './service/groups.service';
   styleUrls: ['./groups.component.css']
 })
 export class GroupsPageComponent implements OnInit {
-  misGrupos: any;
+  misGrupos: any[] = [];
 
   
   constructor(private groupsService: GroupsService) {}
@@ -16,7 +16,7 @@ export class GroupsPageComponent implements OnInit {
   ngOnInit(): void {
     this.groupsService.getFaseDeGrupos().subscribe({
       next: (data) => {
-        this.misGrupos = data; 
+        this.misGrupos = data.groups; 
       },
       error: (err) => {
         console.error('Error en el Front al conectar con el Back:', err);
