@@ -1,6 +1,13 @@
 <section class="card">
   <div class="card-header">
-    <span class="card-title">Partidos</span>
+    <span class="card-title">Detalles de Partidos</span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <p *ngIf="pageState.loading">Cargando partidos...</p>
+  <p *ngIf="!pageState.loading && pageState.errorMessage">{{ pageState.errorMessage }}</p>
+  <p *ngIf="!pageState.loading && !pageState.errorMessage && pageState.matches.length === 0">
+    No hay partidos para mostrar.
+  </p>
+
+  <pre *ngIf="!pageState.loading && !pageState.errorMessage && pageState.matches.length > 0">{{ pageState.matches | json }}</pre>
 </section>

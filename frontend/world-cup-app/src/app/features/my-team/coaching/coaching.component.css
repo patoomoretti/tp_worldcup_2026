@@ -1,8 +1,17 @@
 .coaching-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+  width: 100%;
   align-items: stretch;
 }
 
+.coaching-layout article:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
 .coaching-panel {
+  width: 100%;
   background: var(--bg-card-hover);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
@@ -10,7 +19,7 @@
 }
 
 .coaching-panel-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -18,10 +27,98 @@
   margin-bottom: 12px;
 }
 
+.coach-profile-pill-row {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.profile-chip-small {
+  font-size: 9px;
+  line-height: 1;
+  padding: 0 8px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.4px;
+}
+
+.coach-profile-summary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-left: 2px solid var(--team-accent);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+}
+
+.coach-profile-summary-description {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  padding: 0;
+  margin: 0;
+}
+
+.coach-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.coach-metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.coach-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.coach-metric-header span {
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.coach-metric-header strong {
+  color: var(--text-main);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.coach-metric-bar {
+  display: block;
+  width: 100%;
+  height: 7px;
+  min-height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.coach-metric-bar-fill {
+  display: block;
+  height: 100%;
+  min-height: 7px;
+  border-radius: inherit;
+  background-color: var(--team-primary, #7dd3fc);
+}
+
 .coaching-current-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+  max-width: 620px;
 }
 
 .coaching-current-lbl {
@@ -36,121 +133,34 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 25px;
-  padding: 0 12px;
+  min-height: 22px;
+  padding: 0 10px;
   font-size: 10px;
   line-height: 1;
   letter-spacing: 0.4px;
   text-align: center;
 }
 
-.coach-profile-pill-row {
-  margin-top: 8px;
-  margin-bottom: 12px;
-}
-
-.coach-profile-summary {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  border-left: 2px solid var(--team-accent);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-}
-
-.profile-chip-small {
-  font-size: 9px;
-  line-height: 1;
-  padding: 0 8px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.4px;
-}
-
-.coach-profile-summary-description {
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  padding: 2px 1px 0;
+.coaching-controls-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) minmax(160px, 260px) auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: 10px;
+  max-width: 760px;
 }
 
 .coaching-select {
-  min-width: 150px;
-  max-width: 180px;
-}
-
-.coaching-controls-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 180px) minmax(150px, 180px) minmax(180px, max-content);
-  gap: 10px;
-  align-items: start;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  font-size: 13px;
 }
 
 .coaching-formation-control {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.coaching-compatibility {
-  border-top: 1px solid var(--border-color);
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  min-height: 230px;
-}
-
-.strategy-profile-summary {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  border-left: 2px solid var(--team-accent);
-  border-radius: 8px;
-  padding: 9px 11px;
-  max-width: 100%;
-}
-
-.strategy-profile-summary-spacing {
-  margin-top: 12px;
-}
-
-.strategy-profile-summary-description {
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.coaching-compatibility-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.coaching-compatibility-row {
-  display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 8px;
-  align-items: start;
-  margin-bottom: 8px;
-}
-
-.coaching-compatibility-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  padding-top: 3px;
-}
-
-.coaching-chip-list {
-  display: flex;
-  flex-wrap: wrap;
   gap: 6px;
-}
-
-.coaching-chip-list .badge {
-  font-size: 10px;
-  padding: 3px 10px;
 }
 
 .coaching-reset-btn {
@@ -168,19 +178,31 @@
 .coaching-reset-inline {
   width: auto;
   white-space: nowrap;
-  padding: 7px 12px;
-  font-size: 12px;
-}
-
-.coaching-team-rating-header {
-  margin-bottom: 10px;
+  padding: 6px 11px;
+  font-size: 11px;
 }
 
 .coaching-compatibility-status {
-  margin-top: auto;
-  min-height: 42px;
+  margin-top: 14px;
+  min-height: 28px;
+  display: block;
+}
+
+.coaching-compatibility-message {
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+}
+
+.coaching-compatibility-warning {
+  display: block;
+  margin: 4px 0 0 0;
+  max-width: 320px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-muted);
 }
 
 .coaching-status-pill {
@@ -210,6 +232,96 @@
   background: rgba(103, 171, 236, 0.22);
   color: #8cc4ff;
   border: 1px solid rgba(140, 196, 255, 0.35);
+}
+
+.team-rating-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+  gap: 24px;
+  align-items: end;
+  max-width: 720px;
+  padding-top: 8px;
+}
+
+.team-rating-column {
+  display: grid;
+  grid-template-rows: auto 120px auto;
+  justify-items: center;
+  gap: 8px;
+}
+
+.team-rating-value {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.team-rating-vertical-track {
+  position: relative;
+  width: 48px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 8px 8px 2px 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.team-rating-vertical-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border-radius: inherit;
+  background-color: var(--team-primary, #7dd3fc);
+}
+
+.team-rating-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.coaching-compatibility {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.coaching-compatibility-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.coaching-compatibility-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.coaching-compatibility-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-top: 3px;
+}
+
+.coaching-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coaching-chip-list .badge {
+  font-size: 10px;
+  padding: 3px 10px;
+}
+
+.coaching-team-rating-header {
+  margin-bottom: 10px;
 }
 
 .team-rating-delta {
@@ -256,6 +368,18 @@
 }
 
 @media (max-width: 960px) {
+  .coaching-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .coaching-layout article:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .coach-metrics {
+    grid-template-columns: 1fr;
+  }
+
   .coaching-current-row {
     grid-template-columns: 1fr;
   }
@@ -264,7 +388,55 @@
     grid-template-columns: 1fr;
   }
 
+  .coaching-select {
+    max-width: none;
+  }
+
+  .team-rating-chart {
+    grid-template-columns: repeat(2, minmax(90px, 1fr));
+  }
+
   .coaching-compatibility-row {
     grid-template-columns: 1fr;
   }
+
+  .team-rating-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.team-rating-delta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.team-rating-delta-positive {
+  background: rgba(84, 201, 114, 0.2);
+  color: #8fe3a8;
+  border: 1px solid rgba(143, 227, 168, 0.32);
+}
+
+.team-rating-delta-negative {
+  background: rgba(214, 78, 78, 0.24);
+  color: #ff7f75;
+  border: 1px solid rgba(255, 127, 117, 0.35);
+}
+
+.team-rating-base-value {
+  min-height: 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
 }

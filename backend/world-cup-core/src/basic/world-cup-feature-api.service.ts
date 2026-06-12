@@ -126,4 +126,97 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       },
     );
   }
+
+  public async getCurrentMatches(stage?: string, lang?: string): Promise<unknown[]> {
+    return this.getEndpointData<unknown[]>('/world-cup/current/matches', {
+      stage,
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async getTeamCoaches<T = unknown>(teamId: string): Promise<T> {
+    return this.getEndpointData<T>('/teams/coaches', {
+      teamId,
+    });
+  }
+
+  public async getTeamStrategy<T = unknown>(teamId: string): Promise<T> {
+    return this.getEndpointData<T>(`/teams/${teamId}/strategy`);
+  }
+
+  public async getTeamFormation<T = unknown>(teamId: string): Promise<T> {
+    return this.getEndpointData<T>(`/teams/${teamId}/formation`);
+  }
+
+  public async getCoachProfiles<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/reference/coach-profiles', {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async listStrategies<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/match/strategies', {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async listFormations<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/match/formations', {
+      lang: this.resolveLang(lang),
+    });
+ 
+  }
+  public async selectTeamStrategy<T = unknown>(teamId: string,strategy: string,): Promise<T> {
+    return this.postEndpointData<T>('/match/select-strategy', {
+      teamId,
+      strategy,
+    });
+  }
+
+  public async selectTeamFormation<T = unknown>(teamId: string,formation: string,): Promise<T> {
+    return this.postEndpointData<T>('/match/select-formation', {
+      teamId,
+      formation,
+    });
+  }
+
+  public async resetTeamTactics<T = unknown>(teamId: string): Promise<T> {
+    return this.postEndpointData<T>('/match/reset-team-tactics', {
+      teamId,
+    });
+  }
+
+  public async getWorldCupHistory(): Promise<string[]> {
+    return this.getEndpointData<string[]>('/world-cup/history');
+  }
+
+  public async getWorldCupById<T = unknown>(worldCupId: string): Promise<T> {
+    return this.getEndpointData<T>(`/world-cup/${worldCupId}`);
+  }
+
+  public async getWorldCupStats<T = unknown>(worldCupId: string): Promise<T> {
+    return this.getEndpointData<T>(`/world-cup/${worldCupId}/stats`);
+  }
+
+  public async getWorldCupAwards<T = unknown>(worldCupId: string, lang?: string): Promise<T> {
+    return this.getEndpointData<T>(`/world-cup/${worldCupId}/awards`, {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async getTeamRivals<T = unknown>(teamId: string): Promise<T> {
+    return this.getEndpointData<T>(`/teams/${teamId}/rivals`);
+  }
+
+  public async getCurrentWorldCupStats<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/world-cup/current/stats', {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async getCurrentWorldCupAwards<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/world-cup/current/awards', {
+      lang: this.resolveLang(lang),
+    });
+  }
 }
