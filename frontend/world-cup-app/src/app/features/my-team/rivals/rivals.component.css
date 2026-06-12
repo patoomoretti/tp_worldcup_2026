@@ -1,0 +1,155 @@
+/* ===================================================
+   rivals.component.css — Rivales Históricos
+   =================================================== */
+
+/* ── Tarjeta individual de rival ── */
+.rival-card {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.rival-card:hover {
+  border-color: color-mix(in srgb, var(--team-primary) 50%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ── Cabecera de la tarjeta ── */
+.rival-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rival-card__flag {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rival-card__title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rival-card__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Rating (OVR) en esquina superior derecha ── */
+.rival-card__rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--team-primary) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--team-primary) 35%, transparent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  min-width: 44px;
+  flex-shrink: 0;
+}
+
+.rival-card__rating-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--team-primary);
+  line-height: 1;
+}
+
+/* Reuse team accent color for high ratings */
+.rival-card__rating-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Separador ── */
+.rival-card__divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 0;
+}
+
+/* ── Lista de datos (dl/dt/dd) ── */
+.rival-card__data {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rival-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.rival-card__row dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.rival-card__row dd {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+/* ── Chips de táctica (footer) ── */
+.rival-card__tactics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.rival-card__tactic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.rival-card__tactic-chip--formation {
+  background: rgba(33, 150, 243, 0.15);
+  color: #42A5F5;
+  border: 1px solid rgba(33, 150, 243, 0.25);
+}
+
+.rival-card__tactic-chip--strategy {
+  background: rgba(156, 39, 176, 0.15);
+  color: #CE93D8;
+  border: 1px solid rgba(156, 39, 176, 0.25);
+}
+.rival-card__rating-value {
+  color: #ffffff;
+}
+
+.rival-card__row dd .badge {
+  color: #ffffff;
+}

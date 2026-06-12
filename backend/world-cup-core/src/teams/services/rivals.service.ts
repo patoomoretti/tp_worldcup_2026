@@ -18,17 +18,17 @@ interface CoachApiItem {
   nationality?: string;
 }
 
+// Campos reales que devuelve GET /teams?teamId=xxx
 interface TeamApiItem {
   id?: string;
   name?: string;
-  shortCode?: string;
-  flagEmoji?: string;
-  confederation?: string;
-  overall?: number;
-  formation?: string;
+  group?: string;             // confederación (ej: "AFC", "UEFA")
+  footballAssociation?: string;
+  rating?: number;            // overall rating (0-100)
+  coach?: string;
+  captain?: string;           // string directo, NO objeto
   strategy?: string;
-  strategyLabel?: string;
-  captain?: { name: string };
+  formation?: string;
 }
 
 interface TeamStatsApiItem {
@@ -39,7 +39,6 @@ interface TeamStatsApiItem {
 export interface RivalEnrichedItem {
   id: string;
   name: string;
-  shortCode: string;
   flag: string;
   confederation: string;
   overallRating: number;
@@ -71,6 +70,20 @@ const RIVALS_API_ERROR_FALLBACK: ApiErrorMappingRule = {
   messageCode: WorldCupCoreErrorCode.WC_RIVALS_UNAVAILABLE,
   message: 'Unable to load rivals data from World Cup API.',
   statusCode: HttpStatus.BAD_GATEWAY,
+};
+
+// Mapa de banderas emoji por teamId (ids usados en la WorldCupAPI)
+const FLAG_BY_TEAM_ID: Record<string, string> = {
+  arg: '🇦🇷', bra: '🇧🇷', ger: '🇩🇪', fra: '🇫🇷', esp: '🇪🇸',
+  eng: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', por: '🇵🇹', ned: '🇳🇱', bel: '🇧🇪', ita: '🇮🇹',
+  uru: '🇺🇾', col: '🇨🇴', chl: '🇨🇱', mex: '🇲🇽', usa: '🇺🇸',
+  jpn: '🇯🇵', kor: '🇰🇷', aus: '🇦🇺', mar: '🇲🇦', sen: '🇸🇳',
+  nga: '🇳🇬', gha: '🇬🇭', cmr: '🇨🇲', egy: '🇪🇬', tun: '🇹🇳',
+  irn: '🇮🇷', sau: '🇸🇦', qat: '🇶🇦', cro: '🇭🇷', srb: '🇷🇸',
+  pol: '🇵🇱', sui: '🇨🇭', den: '🇩🇰', swe: '🇸🇪', nor: '🇳🇴',
+  mex2: '🇲🇽', can: '🇨🇦', ecu: '🇪🇨', per: '🇵🇪', ven: '🇻🇪',
+  pan: '🇵🇦', crc: '🇨🇷', jam: '🇯🇲', tri: '🇹🇹', hon: '🇭🇳',
+  nzl: '🇳🇿', idn: '🇮🇩', tha: '🇹🇭', viet: '🇻🇳',
 };
 
 @Injectable()
@@ -111,10 +124,9 @@ export class RivalsService extends AbstractBaseService {
   }
 
   private async enrichRival(rival: RivalApiItem): Promise<RivalEnrichedItem> {
-    const [teamResult, coachResult, statsResult] = await Promise.allSettled([
+    const [teamResult, coachResult] = await Promise.allSettled([
       this.worldCupFeatureApiService.listTeams(rival.id) as Promise<TeamApiItem[]>,
       this.worldCupFeatureApiService.getTeamCoaches<CoachApiItem[]>(rival.id),
-      this.worldCupFeatureApiService.getTeamStats(rival.id) as Promise<TeamStatsApiItem>,
     ]);
 
     const teamData: TeamApiItem | null =
@@ -127,22 +139,23 @@ export class RivalsService extends AbstractBaseService {
         ? coachResult.value[0] ?? null
         : null;
 
-    const overallRating =
-      statsResult.status === 'fulfilled'
-        ? (statsResult.value?.overall ?? 0)
-        : 0;
+    const rivalId = rival.id?.toLowerCase() ?? '';
 
     return {
       id: rival.id,
       name: rival.name ?? teamData?.name ?? rival.id,
-      shortCode: teamData?.shortCode ?? rival.id.toUpperCase(),
-      flag: teamData?.flagEmoji ?? '🏳️',
-      confederation: teamData?.confederation ?? '-',
-      overallRating,
-      coachName: coachData?.name ?? '-',
-      captainName: teamData?.captain?.name ?? '-',
+      // flagEmoji no existe en la API: usamos el mapa propio o fallback
+      flag: FLAG_BY_TEAM_ID[rivalId] ?? '🏳️',
+      // La confederación viene en el campo "group" de TeamApiItem
+      confederation: teamData?.group ?? '-',
+      // El rating viene en el campo "rating" (no "overall")
+      overallRating: teamData?.rating ?? 0,
+      // El entrenador viene del endpoint /teams/coaches
+      coachName: coachData?.name ?? teamData?.coach ?? '-',
+      // captain es un string directo, no un objeto
+      captainName: teamData?.captain ?? '-',
       strategy: teamData?.strategy ?? '-',
-      strategyLabel: teamData?.strategyLabel ?? teamData?.strategy ?? '-',
+      strategyLabel: teamData?.strategy ?? '-',
       formation: teamData?.formation ?? '-',
     };
   }
