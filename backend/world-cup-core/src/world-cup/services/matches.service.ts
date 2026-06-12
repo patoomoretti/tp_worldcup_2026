@@ -16,6 +16,7 @@ import {
   MatchStageFilterItem,
   MatchesScreenResponse,
 } from './model/matches-service.interface';
+import { CurrentWorldCupApiResponse } from './model/simulation-service.interface';
 
 const MATCHES_UNAVAILABLE_MESSAGE =
   'Match data is not available yet. Run the simulation first.';
@@ -80,6 +81,13 @@ export class MatchesService extends AbstractBaseService {
     const selectedStage = this.normalizeStage(stage);
 
     try {
+      const currentWorldCup: CurrentWorldCupApiResponse =
+        await this.worldCupFeatureApiService.getCurrentWorldCup(resolvedLang);
+
+      if (!this.hasActiveSimulation(currentWorldCup)) {
+        throw this.createMatchesUnavailableException();
+      }
+
       const allMatches: MatchApiItem[] = await this.worldCupFeatureApiService.getCurrentMatches(
         undefined,
         resolvedLang,
@@ -230,5 +238,19 @@ export class MatchesService extends AbstractBaseService {
   private normalizeStage(stage?: string): MatchStageCode {
     const normalized = (stage ?? '').trim().toUpperCase();
     return normalized in STAGE_LABELS ? (normalized as MatchStageCode) : 'ALL';
+  }
+
+  private hasActiveSimulation(worldCup: CurrentWorldCupApiResponse): boolean {
+    return Boolean(worldCup?.worldCupId);
+  }
+
+  private createMatchesUnavailableException(): HttpException {
+    return new HttpException(
+      {
+        messageCode: WorldCupCoreErrorCode.WC_MATCHES_UNAVAILABLE,
+        message: MATCHES_UNAVAILABLE_MESSAGE,
+      },
+      HttpStatus.CONFLICT,
+    );
   }
 }
