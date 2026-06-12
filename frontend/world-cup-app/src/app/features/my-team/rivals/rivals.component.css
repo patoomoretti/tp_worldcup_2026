@@ -146,3 +146,10 @@
   color: #CE93D8;
   border: 1px solid rgba(156, 39, 176, 0.25);
 }
+.rival-card__rating-value {
+  color: #ffffff;
+}
+
+.rival-card__row dd .badge {
+  color: #ffffff;
+}
