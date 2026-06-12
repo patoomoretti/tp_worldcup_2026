@@ -1,13 +1,32 @@
 import { Body, Controller, Get, Post, Query } from '@nestjs/common';
-import { ApiBody, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOperation,
+  ApiProperty,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
 import { AbstractController } from '../../basic/abstract.controller';
 import { CoachingService } from '../services/coaching.service';
 
-interface UpdateCoachingStrategyRequest {
+class UpdateCoachingStrategyRequestDto {
+  @ApiProperty({
+    example: 'ATTACK',
+    description: 'Selected strategy to apply to the current team.',
+  })
+  @IsString()
+  @IsNotEmpty()
   strategy: string;
 }
 
-interface UpdateCoachingFormationRequest {
+class UpdateCoachingFormationRequestDto {
+  @ApiProperty({
+    example: '4-3-3',
+    description: 'Selected formation to apply to the current team.',
+  })
+  @IsString()
+  @IsNotEmpty()
   formation: string;
 }
 
@@ -29,20 +48,9 @@ export class CoachingController extends AbstractController {
 
   @Post('coaching/strategy')
   @ApiOperation({ summary: 'Update selected team strategy' })
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        strategy: {
-          type: 'string',
-          example: 'ATTACK',
-        },
-      },
-      required: ['strategy'],
-    },
-  })
+  @ApiBody({ type: UpdateCoachingStrategyRequestDto })
   public async updateStrategy(
-    @Body() request: UpdateCoachingStrategyRequest,
+    @Body() request: UpdateCoachingStrategyRequestDto,
   ): Promise<unknown> {
     return this.createOkResponse(
       await this.coachingService.updateStrategy(request.strategy),
@@ -51,20 +59,9 @@ export class CoachingController extends AbstractController {
 
   @Post('coaching/formation')
   @ApiOperation({ summary: 'Update selected team formation' })
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        formation: {
-          type: 'string',
-          example: '4-3-3',
-        },
-      },
-      required: ['formation'],
-    },
-  })
+  @ApiBody({ type: UpdateCoachingFormationRequestDto })
   public async updateFormation(
-    @Body() request: UpdateCoachingFormationRequest,
+    @Body() request: UpdateCoachingFormationRequestDto,
   ): Promise<unknown> {
     return this.createOkResponse(
       await this.coachingService.updateFormation(request.formation),
@@ -74,8 +71,6 @@ export class CoachingController extends AbstractController {
   @Post('coaching/reset')
   @ApiOperation({ summary: 'Reset selected team tactics to default values' })
   public async resetTactics(): Promise<unknown> {
-    return this.createOkResponse(
-      await this.coachingService.resetTactics(),
-    );
+    return this.createOkResponse(await this.coachingService.resetTactics());
   }
 }

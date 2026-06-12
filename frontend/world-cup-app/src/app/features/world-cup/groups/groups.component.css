@@ -1,35 +1,79 @@
-.groups-legend {
-  margin-top: 10px;
-  font-size: 11px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+/* Contenedor principal alineado al resto del proyecto */
+/* Contenedor general de la página */
+.fase-grupos-container {
+  padding: 24px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.groups-legend-main {
-  color: var(--text-muted);
+/* Grilla para ordenar los grupos de forma prolija */
+.grupos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+  gap: 24px;
 }
 
-.groups-legend-best-third {
-  color: #2196f3;
+.panel-card {
+  background-color: #1a1d2e; 
+  border: 1px solid #2a2f42; 
+  border-radius: 12px;       
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #2a2f42; 
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff; 
+}
+
+
+.panel-body {
+  padding: 20px;
+}
+
+
+.tabla-posiciones {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.tabla-posiciones th {
+  color: #626b80; 
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 8px 6px;
+  border-bottom: 1px solid #2a2f42;
+  text-align: center;
 }
 
-.qualification-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  font-size: 11px;
-  font-weight: 700;
+
+.tabla-posiciones th:nth-child(2),
+.tabla-posiciones td:nth-child(2) {
+  text-align: left; 
 }
 
-.qualification-mark-qualified {
-  color: #4caf50;
+
+.tabla-posiciones td {
+  padding: 12px 6px;
+  color: #e2e8f0; 
+  font-size: 0.9rem;
+  border-bottom: 1px solid #232736;
+  text-align: center;
 }
 
-.qualification-mark-best-third {
-  color: #2196f3;
+.team-code {
+  color: #626b80;
+  font-size: 0.8rem;
 }
+
+.team-points {
+  font-weight: 600;
+}
+

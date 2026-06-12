@@ -5,18 +5,18 @@
        ═══════════════════════════════════════════════════════════════ */
     :root {
       /* ── Team palette (default: Generic) ── */
-      --team-primary:     #455A64;   /* main brand color            */
-      --team-secondary:   #607D8B;   /* contrast / secondary color  */
-      --team-accent:      #90A4AE;   /* darker shade, buttons, etc. */
-      --team-dark:        #263238;   /* darkest shade, gradients    */
+      --team-primary:     #012169;   /* main brand color            */
+      --team-secondary:   #FFFFFF;   /* contrast / secondary color  */
+      --team-accent:      #C8102E;   /* darker shade, buttons, etc. */
+      --team-dark:        #000B3A;   /* darkest shade, gradients    */
       --team-text-light:  #FFFFFF;   /* text on primary background  */
-      --team-text-dark:   #212121;   /* text on light background    */
+      --team-text-dark:   #8ed2ff;   /* text on light background    */
       --team-primary-contrast: #FFFFFF; /* auto-calculated at runtime */
-      --team-accent-contrast:  #212121; /* auto-calculated at runtime */
-      --team-highlight:   rgba(69,90,100,0.12); /* subtle tint      */
+      --team-accent-contrast:  #102018; /* auto-calculated at runtime */
+      --team-highlight:   rgba(0, 107, 63, 0.16); /* subtle tint      */
 
       /* ── App layout constants (do not touch) ── */
-      --sidebar-width:       260px;
+      --sidebar-width:       260px; 
       --admin-panel-width:   320px;
       --app-header-height:    60px;
       --topbar-height:        56px;
@@ -188,6 +188,7 @@
       flex: 1;
       overflow-y: auto;
       padding-bottom: 8px;
+      color: var(--text-primary)
     }
     .sidebar-nav::-webkit-scrollbar { width: 3px; }
     .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
@@ -219,7 +220,7 @@
     }
     .nav-item.active {
       background: var(--team-highlight);
-      color: var(--team-primary);
+      color: var(--team-text-dark);
       border-left-color: var(--team-primary);
       font-weight: 600;
     }
@@ -284,7 +285,7 @@
       padding: 24px;
       display: none;
     }
-    .content.active { display: block; }
+    .content.active { display: block;}
     .content::-webkit-scrollbar { width: 5px; }
     .content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
 

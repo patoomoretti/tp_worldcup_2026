@@ -26,10 +26,12 @@ export interface TeamStateTeamApiItem {
   strategyLabel: string;
   coachName: string;
   coachProfile: string;
-  tactical: {
-    attack: number;
-    defense: number;
-    midfield: number;
+  tacticalBreakdown: {
+    effectiveTeamLine: {
+      attack: number;
+      defense: number;
+      midfield: number;
+    };
   };
   maxSubstitutions: number;
   substitutionsUsed: number;
