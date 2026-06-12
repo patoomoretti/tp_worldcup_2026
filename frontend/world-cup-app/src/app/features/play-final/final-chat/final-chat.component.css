@@ -107,7 +107,7 @@
 }
 
 .quick-option-btn-primary:hover:not(:disabled) {
-  background: rgba(0, 128, 0, 0.18);
+  background: var(--team-primary);
   border-color: rgba(255, 215, 0, 0.35);
   color: #d4e9ff;
 }
@@ -321,7 +321,7 @@
   padding: 10px 16px;
   font-weight: 700;
   cursor: pointer;
-  background: #006B3F;
+  background: var(--team-primary);
   color: white;
 }
 

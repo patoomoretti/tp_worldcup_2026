@@ -110,7 +110,7 @@
   height: 100%;
   min-height: 7px;
   border-radius: inherit;
-  background-color: var(--team-primary, #7dd3fc);
+  background-color: var(--team-text-dark, #7dd3fc);
 }
 
 .coaching-current-row {
@@ -271,7 +271,7 @@
   bottom: 0;
   width: 100%;
   border-radius: inherit;
-  background-color: var(--team-primary, #7dd3fc);
+  background-color: var(--team-text-dark);
 }
 
 .team-rating-label {

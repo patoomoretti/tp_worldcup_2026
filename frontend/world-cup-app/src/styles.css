@@ -506,7 +506,7 @@
       padding: 14px;
       text-align: center;
     }
-    .stat-value { font-size: 28px; font-weight: 800; color: var(--team-primary); line-height: 1; }
+    .stat-value { font-size: 28px; font-weight: 800; color: var(--text-primary); line-height: 1; }
     .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* Badges */
@@ -592,7 +592,7 @@
     .tc-name  { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
     .tc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
     .tc-stat  { background: var(--bg-card); border-radius: 6px; padding: 8px; }
-    .tc-val   { font-size: 18px; font-weight: 800; color: var(--team-primary); line-height: 1; }
+    .tc-val   { font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1; }
     .tc-lbl   { font-size: 9px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; }
     .tc-coach { margin-top: 12px; font-size: 11px; color: var(--text-muted); }
     .vs-divider {
@@ -601,7 +601,7 @@
       justify-content: center;
       font-size: 26px;
       font-weight: 900;
-      color: var(--team-primary);
+      color: var(--text-primary);
       flex-shrink: 0;
       padding: 0 8px;
     }
