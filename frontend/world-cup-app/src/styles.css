@@ -74,7 +74,7 @@
       letter-spacing: -0.3px;
     }
     .app-logo .logo-icon { font-size: 22px; }
-    .app-logo .logo-accent { color: var(--team-primary); }
+    .app-logo .logo-accent { color: var(--team-text-dark); }
 
     .header-team-info {
       font-size: 12px;
