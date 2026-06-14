@@ -55,6 +55,7 @@ const STAGE_LABELS: Record<string, string> = {
   SEMI_FINALS: "Semifinal",
   THIRD_PLACE: "Tercer puesto",
   FINAL: "Final",
+  CHAMPION: "Campeón",
 };
 
 const RESOLUTION_LABELS: Record<string, string> = {

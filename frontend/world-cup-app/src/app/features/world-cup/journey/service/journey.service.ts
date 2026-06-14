@@ -25,7 +25,6 @@ export class JourneyService extends BaseApiService {
     loading: false,
     errorMessage: "",
     showNoSimulationState: false,
-    selectedTeamLabel: "",
     journey: null,
   };
 
@@ -67,13 +66,11 @@ export class JourneyService extends BaseApiService {
       map((journey) => this.normalizeJourney(journey)),
       tap((journey) => {
         this.pageState.journey = journey;
-        this.pageState.selectedTeamLabel = journey?.teamName ?? "";
         this.pageState.showNoSimulationState = false;
       }),
       map(() => undefined),
       catchError((error: HttpErrorResponse) => {
         this.pageState.journey = null;
-        this.pageState.selectedTeamLabel = "";
 
         if (this.isJourneyUnavailableError(error)) {
           this.pageState.showNoSimulationState = true;
@@ -88,6 +85,7 @@ export class JourneyService extends BaseApiService {
       finalize(() => (this.pageState.loading = false)),
     );
   }
+
   private normalizeJourney(
     journey: JourneyApiResponse | null | undefined,
   ): JourneyApiResponse | null {

@@ -27,7 +27,15 @@
   >
     <header class="journey-summary">
       <div>
-        <h3>{{ pageState.journey.teamName }}</h3>
+        <div class="journey-team-heading">
+          <h3>{{ pageState.journey.teamName }}</h3>
+          <span
+            *ngIf="pageState.journey.isChampion"
+            class="badge badge-accent journey-champion-badge"
+          >
+            ⭐ Campeón
+          </span>
+        </div>
         <p>{{ pageState.journey.summary }}</p>
       </div>
 
@@ -44,7 +52,7 @@
       </div>
     </header>
 
-    <section class="journey-timeline">
+    <section class="journey-matches-section">
       <h3>Partidos del recorrido</h3>
 
       <ul class="journey-match-list">
@@ -52,8 +60,13 @@
           *ngFor="let match of pageState.journey.matches"
           class="journey-match"
         >
+          <span
+            class="journey-match-node"
+            [ngClass]="'journey-match-node-' + match.resultStyle.toLowerCase()"
+          ></span>
+
           <article class="journey-match-card">
-            <header class="journey-match-header">
+            <header>
               <strong>{{ match.stageLabel }}</strong>
             </header>
 
