@@ -2,43 +2,42 @@ import { Injectable } from "@nestjs/common";
 
 @Injectable()
 export class LiveEventsService {
-  // TODO: Se debe implementar el controlador y el servicio correspondiente.
+  
   obtenerEventosHardcodeados() {
-    // simulo datos porque sqlite3 no arranca en windows
-    const eventosFalsos = [
+    const partidosFalsos = [
       {
         id: 1,
-        tipo: "GOL",
-        minuto: 12,
-        descripcion: "Golazo de Messi de tiro libre!",
+        grupo: 'A',
+        equipoLocal: 'Argentina',
+        equipoVisitante: 'Francia',
+        golesLocal: 2,
+        golesVisitante: 1,
+        minuto: 74
       },
-      {
+      { 
         id: 2,
-        tipo: "TARJETA_ROJA",
-        minuto: 30,
-        descripcion: "Tarjeta roja para De Paul",
+        grupo: 'C',
+        equipoLocal: 'Brasil',
+        equipoVisitante: 'Alemania',
+        golesLocal: 0,
+        golesVisitante: 0,
+        minuto: 15
       },
       {
         id: 3,
-        tipo: "GOL",
-        minuto: 43,
-        descripcion: "Gol de Lautaro Martinez de cabeza",
-      },
-      {
-        id: 4,
-        tipo: "TARJETA_AMARILLA",
-        minuto: 55,
-        descripcion: "Tarjeta amarilla para Dibu Martinez",
-      },
+        grupo: 'B',
+        equipoLocal: 'España',
+        equipoVisitante: 'Italia',
+        golesLocal: 1,
+        golesVisitante: 2,
+        minuto: 88
+      }
     ];
 
-    return eventosFalsos;
+    return partidosFalsos;
   }
 
-async obtenerEventosReal() {
-  const respuesta = await fetch('http://localhost:5101/worldCup/match/message-types');
-  const datos = await respuesta.json();
-  return datos;
+  async obtenerEventosReal() {
+    return this.obtenerEventosHardcodeados();
+  }
 }
-}
-
