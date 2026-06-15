@@ -1,7 +1,7 @@
 <section class="card">
   <div class="card-header">
     <span class="card-title">🏆 Historial de Mundiales</span>
-    <span *ngIf="pageState.totalWorldCups > 0" class="badge badge-primary">
+    <span *ngIf="pageState.totalWorldCups > 0" class="history-edition-count">
       {{ pageState.totalWorldCups }} edición{{ pageState.totalWorldCups !== 1 ? 'es' : '' }}
     </span>
   </div>
@@ -29,7 +29,7 @@
       <header class="history-item-header">
         <div class="history-edition-info">
           <h2 class="history-edition-label">{{ wc.editionLabel }}</h2>
-          <span class="badge badge-gray">{{ wc.worldCupIdShort }}</span>
+          <span class="history-id-badge">{{ wc.worldCupIdShort }}</span>
         </div>
         <div class="history-item-meta">
           <span *ngIf="wc.finalPlayedAt" class="history-date">
@@ -74,25 +74,25 @@
       <section class="history-section">
         <h3 class="history-section-title">Estadísticas</h3>
         <div class="history-stats-grid">
-          <div class="stat-box">
-            <div class="stat-value">{{ wc.totalMatches }}</div>
-            <div class="stat-label">Partidos</div>
+          <div class="history-stat-box">
+            <div class="history-stat-value">{{ wc.totalMatches }}</div>
+            <div class="history-stat-label">Partidos</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">{{ wc.totalGoals }}</div>
-            <div class="stat-label">Goles</div>
+          <div class="history-stat-box">
+            <div class="history-stat-value">{{ wc.totalGoals }}</div>
+            <div class="history-stat-label">Goles</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">{{ wc.avgGoalsPerMatch | number:'1.1-1' }}</div>
-            <div class="stat-label">Prom. goles</div>
+          <div class="history-stat-box">
+            <div class="history-stat-value">{{ wc.avgGoalsPerMatch | number:'1.1-1' }}</div>
+            <div class="history-stat-label">Prom. goles</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value history-yellow">{{ wc.yellowCards }}</div>
-            <div class="stat-label">Amarillas</div>
+          <div class="history-stat-box">
+            <div class="history-stat-value history-yellow">{{ wc.yellowCards }}</div>
+            <div class="history-stat-label">Amarillas</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value history-red">{{ wc.redCards }}</div>
-            <div class="stat-label">Rojas</div>
+          <div class="history-stat-box">
+            <div class="history-stat-value history-red">{{ wc.redCards }}</div>
+            <div class="history-stat-label">Rojas</div>
           </div>
         </div>
       </section>
