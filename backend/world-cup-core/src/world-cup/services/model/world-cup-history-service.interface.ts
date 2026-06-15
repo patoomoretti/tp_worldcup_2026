@@ -35,6 +35,21 @@ export interface WorldCupStatsApiItem {
   cards: WorldCupCardStatsApiItem;
 }
 
+export interface WorldCupFullPlayerStatApiItem {
+  playerId: string;
+  playerName: string;
+  teamId: string;
+  teamName: string;
+  position: string;
+  goals: number;
+  assists: number;
+  cleanSheets: number;
+  yellowCards: number;
+  redCards: number;
+  minutesPlayed: number;
+  playerOfMatch: number;
+}
+
 export interface WorldCupAwardApiItem {
   code: string;
   winnerName: string;

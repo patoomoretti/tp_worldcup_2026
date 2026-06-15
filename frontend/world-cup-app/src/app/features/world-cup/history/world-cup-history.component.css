@@ -1,3 +1,45 @@
+/* ── Badges propios ── */
+.history-edition-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.history-id-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+/* ── Stat boxes propios ── */
+.history-stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.history-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.history-stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 /* ── Estado mensajes ── */
 .history-state-msg {
   padding: 12px 0;

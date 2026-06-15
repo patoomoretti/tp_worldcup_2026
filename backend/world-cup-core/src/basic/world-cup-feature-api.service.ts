@@ -205,6 +205,10 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
     });
   }
 
+  public async getWorldCupPlayerStats<T = unknown>(worldCupId: string): Promise<T> {
+    return this.getEndpointData<T>(`/world-cup/${worldCupId}/player-stats`);
+  }
+
   public async getTeamRivals<T = unknown>(teamId: string): Promise<T> {
     return this.getEndpointData<T>(`/teams/${teamId}/rivals`);
   }
