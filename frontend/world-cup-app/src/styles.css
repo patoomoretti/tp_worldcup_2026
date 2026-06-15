@@ -5,18 +5,18 @@
        ═══════════════════════════════════════════════════════════════ */
     :root {
       /* ── Team palette (default: Generic) ── */
-      --team-primary:     #006B3F;   /* main brand color            */
-      --team-secondary:   #FFCD00;   /* contrast / secondary color  */
-      --team-accent:      #F2A900;   /* darker shade, buttons, etc. */
-      --team-dark:        #003B2F;   /* darkest shade, gradients    */
+      --team-primary:     #012169;   /* main brand color            */
+      --team-secondary:   #FFFFFF;   /* contrast / secondary color  */
+      --team-accent:      #C8102E;   /* darker shade, buttons, etc. */
+      --team-dark:        #000B3A;   /* darkest shade, gradients    */
       --team-text-light:  #FFFFFF;   /* text on primary background  */
-      --team-text-dark:   #102018;   /* text on light background    */
+      --team-text-dark:   #8ed2ff;   /* text on light background    */
       --team-primary-contrast: #FFFFFF; /* auto-calculated at runtime */
       --team-accent-contrast:  #102018; /* auto-calculated at runtime */
       --team-highlight:   rgba(0, 107, 63, 0.16); /* subtle tint      */
 
       /* ── App layout constants (do not touch) ── */
-      --sidebar-width:       260px;
+      --sidebar-width:       260px; 
       --admin-panel-width:   320px;
       --app-header-height:    60px;
       --topbar-height:        56px;
@@ -74,7 +74,7 @@
       letter-spacing: -0.3px;
     }
     .app-logo .logo-icon { font-size: 22px; }
-    .app-logo .logo-accent { color: var(--team-primary); }
+    .app-logo .logo-accent { color: var(--team-text-dark); }
 
     .header-team-info {
       font-size: 12px;
@@ -188,6 +188,7 @@
       flex: 1;
       overflow-y: auto;
       padding-bottom: 8px;
+      color: var(--text-primary)
     }
     .sidebar-nav::-webkit-scrollbar { width: 3px; }
     .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
@@ -219,7 +220,7 @@
     }
     .nav-item.active {
       background: var(--team-highlight);
-      color: var(--team-primary);
+      color: var(--team-text-dark);
       border-left-color: var(--team-primary);
       font-weight: 600;
     }
@@ -284,7 +285,7 @@
       padding: 24px;
       display: none;
     }
-    .content.active { display: block; }
+    .content.active { display: block;}
     .content::-webkit-scrollbar { width: 5px; }
     .content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
 
@@ -505,7 +506,7 @@
       padding: 14px;
       text-align: center;
     }
-    .stat-value { font-size: 28px; font-weight: 800; color: var(--team-primary); line-height: 1; }
+    .stat-value { font-size: 28px; font-weight: 800; color: var(--text-primary); line-height: 1; }
     .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* Badges */
@@ -591,7 +592,7 @@
     .tc-name  { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
     .tc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
     .tc-stat  { background: var(--bg-card); border-radius: 6px; padding: 8px; }
-    .tc-val   { font-size: 18px; font-weight: 800; color: var(--team-primary); line-height: 1; }
+    .tc-val   { font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1; }
     .tc-lbl   { font-size: 9px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; }
     .tc-coach { margin-top: 12px; font-size: 11px; color: var(--text-muted); }
     .vs-divider {
@@ -600,7 +601,7 @@
       justify-content: center;
       font-size: 26px;
       font-weight: 900;
-      color: var(--team-primary);
+      color: var(--text-primary);
       flex-shrink: 0;
       padding: 0 8px;
     }
@@ -854,11 +855,11 @@
     .stage-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
     .stage-tab {
       padding: 5px 13px; border-radius: 20px; font-size: 11px; font-weight: 600;
-      cursor: pointer; background: var(--bg-card-hover); border: 1px solid var(--border-color);
+      cursor: pointer; background: var(--team-primary); border: 1px solid var(--border-color);
       color: var(--text-muted); transition: all var(--transition);
     }
-    .stage-tab:hover { color: var(--text-primary); }
-    .stage-tab.active { background: var(--team-highlight); border-color: var(--team-primary); color: var(--team-primary); }
+    .stage-tab:hover { color: var(--team-text-dark); }
+    .stage-tab.active { background: var(--text-primary); border-color: var(--team-primary); color: var(--team-primary); }
     .match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 12px; }
     .match-card {
       background: var(--bg-card); border: 1px solid var(--border-color);
@@ -869,7 +870,7 @@
     .match-res-lbl { font-size: 10px; padding: 2px 7px; border-radius: 12px; background: rgba(255,255,255,.07); color: var(--text-muted); }
     .match-teams-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; }
     .match-team-info { flex: 1; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.4; }
-    .match-score-big { font-size: 22px; font-weight: 900; color: var(--team-primary); letter-spacing: 3px; white-space: nowrap; }
+    .match-score-big { font-size: 22px; font-weight: 900; color: var(--text-primary); letter-spacing: 3px; white-space: nowrap; }
     .match-card-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color); font-size: 11px; color: var(--text-muted); }
     .match-pom { color: var(--team-primary); font-weight: 600; }
     .match-detail-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }

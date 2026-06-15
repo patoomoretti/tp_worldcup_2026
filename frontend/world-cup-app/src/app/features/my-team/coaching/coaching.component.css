@@ -110,7 +110,7 @@
   height: 100%;
   min-height: 7px;
   border-radius: inherit;
-  background-color: var(--team-primary, #7dd3fc);
+  background-color: var(--team-text-dark, #7dd3fc);
 }
 
 .coaching-current-row {
@@ -271,7 +271,7 @@
   bottom: 0;
   width: 100%;
   border-radius: inherit;
-  background-color: var(--team-primary, #7dd3fc);
+  background-color: var(--team-text-dark);
 }
 
 .team-rating-label {
@@ -399,4 +399,44 @@
   .coaching-compatibility-row {
     grid-template-columns: 1fr;
   }
+
+  .team-rating-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.team-rating-delta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.team-rating-delta-positive {
+  background: rgba(84, 201, 114, 0.2);
+  color: #8fe3a8;
+  border: 1px solid rgba(143, 227, 168, 0.32);
+}
+
+.team-rating-delta-negative {
+  background: rgba(214, 78, 78, 0.24);
+  color: #ff7f75;
+  border: 1px solid rgba(255, 127, 117, 0.35);
+}
+
+.team-rating-base-value {
+  min-height: 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
 }

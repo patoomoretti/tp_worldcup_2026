@@ -1,10 +1,9 @@
 export interface StatsPodiumItem {
-  place: 'CHAMPION' | 'RUNNER_UP' | 'THIRD_PLACE' | 'FOURTH_PLACE';
+  place: string;
   placeLabel: string;
   medal: string;
   teamId: string;
   teamName: string;
-  flag: string;
 }
 
 export interface StatsLeaderboardItem {
@@ -12,7 +11,6 @@ export interface StatsLeaderboardItem {
   playerName: string;
   teamId: string;
   teamName: string;
-  teamFlag: string;
   value: number;
 }
 
@@ -23,14 +21,14 @@ export interface StatsAwardItem {
   winnerName: string;
   teamId: string;
   teamName: string;
-  teamFlag: string;
   reason: string;
 }
 
 export interface WorldCupStatsApiResponse {
+  worldCupEnded: boolean;
+  worldCupId: string | null;
   teamId: string;
   lang: 'es' | 'en';
-  worldCupId: string | null;
   totalMatches: number;
   totalGoals: number;
   avgGoalsPerMatch: number;

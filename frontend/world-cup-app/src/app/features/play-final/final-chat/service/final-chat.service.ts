@@ -13,7 +13,7 @@ export class FinalChatService {
 
   startFinal() {
     return this.http
-      .post<any>(this.startUrl, {})
+      .post<{ success: boolean; data: FinalChatApiResponse;}>(this.startUrl, {})
       .pipe(
         map((response) => {
           if (!response.success || !response.data) {

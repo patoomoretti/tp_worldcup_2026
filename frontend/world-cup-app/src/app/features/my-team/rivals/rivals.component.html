@@ -1,6 +1,82 @@
+<!-- frontend/world-cup-app/src/app/features/my-team/rivals/rivals.component.html -->
 <section class="card">
   <div class="card-header">
-    <span class="card-title">Rivales históricos</span>
+    <span class="card-title">⚔️ Rivales Históricos</span>
+    <span class="badge badge-primary" *ngIf="!vm.loading && vm.rivals.length > 0">
+      {{ vm.totalRivals }} {{ vm.totalRivals === 1 ? 'rival' : 'rivales' }}
+    </span>
   </div>
-  <p>Este componente debe ser desarrollado por el alumno.</p>
+
+  <!-- Estado: cargando -->
+  <div class="empty-state" *ngIf="vm.loading">
+    <div class="empty-icon">⏳</div>
+    <p>Cargando rivales históricos...</p>
+  </div>
+
+  <!-- Estado: error -->
+  <div class="empty-state" *ngIf="!vm.loading && vm.errorMessage">
+    <div class="empty-icon">⚠️</div>
+    <p>{{ vm.errorMessage }}</p>
+  </div>
+
+  <!-- Estado: sin datos -->
+  <div class="empty-state" *ngIf="!vm.loading && !vm.errorMessage && vm.rivals.length === 0">
+    <div class="empty-icon">🤝</div>
+    <p>Este equipo no tiene rivales históricos registrados.</p>
+  </div>
+
+  <!-- Estado: datos disponibles -->
+  <div *ngIf="!vm.loading && !vm.errorMessage && vm.rivals.length > 0">
+    <div class="rivals-grid mt-16">
+      <article class="rival-card" *ngFor="let rival of vm.rivals">
+
+        <!-- Cabecera de la tarjeta -->
+        <header class="rival-card__header">
+          <span class="rival-card__flag" aria-hidden="true">{{ rival.flag }}</span>
+          <div class="rival-card__title-group">
+            <h3 class="rival-card__name">{{ rival.name }}</h3>
+            <span class="badge badge-gray">{{ rival.shortCode }}</span>
+          </div>
+          <div class="rival-card__rating" [title]="'Rating overall: ' + rival.overallRating">
+            <span class="rival-card__rating-value">{{ rival.overallRating }}</span>
+            <span class="rival-card__rating-label">OVR</span>
+          </div>
+        </header>
+
+        <!-- Separador -->
+        <hr class="rival-card__divider" />
+
+        <!-- Datos del equipo -->
+        <dl class="rival-card__data">
+          <div class="rival-card__row">
+            <dt>🌎 Confederación</dt>
+            <dd>
+              <span class="badge badge-primary">{{ rival.confederation }}</span>
+            </dd>
+          </div>
+
+          <div class="rival-card__row">
+            <dt>👔 Entrenador</dt>
+            <dd>{{ rival.coachName }}</dd>
+          </div>
+
+          <div class="rival-card__row">
+            <dt>🎖️ Capitán</dt>
+            <dd>{{ rival.captainName }}</dd>
+          </div>
+        </dl>
+
+        <!-- Táctica -->
+        <footer class="rival-card__tactics">
+          <span class="rival-card__tactic-chip rival-card__tactic-chip--formation">
+            📐 {{ rival.formation }}
+          </span>
+          <span class="rival-card__tactic-chip rival-card__tactic-chip--strategy">
+            ♟️ {{ rival.strategyLabel }}
+          </span>
+        </footer>
+
+      </article>
+    </div>
+  </div>
 </section>

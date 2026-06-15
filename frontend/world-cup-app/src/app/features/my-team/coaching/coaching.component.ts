@@ -24,6 +24,8 @@ interface CoachingMetric {
 interface TeamRatingMetric {
   label: string;
   value: number;
+  baseValue: number;
+  delta: number;
 }
 
 @Component({
@@ -104,15 +106,43 @@ export class CoachingPageComponent implements OnInit {
   }
 
   get teamRatingMetrics(): TeamRatingMetric[] {
-    if (!this.viewModel.stats) {
+    const baseRatings = this.viewModel.baseRatings ?? [];
+    const effectiveRatings = this.viewModel.effectiveRatings ?? [];
+    const ratingDeltas = this.viewModel.ratingDeltas ?? [];
+
+    if (!baseRatings.length || !effectiveRatings.length) {
       return [];
     }
 
     return [
-      { label: 'Ataque', value: this.viewModel.stats.attack },
-      { label: 'Mediocampo', value: this.viewModel.stats.midfield },
-      { label: 'Defensa', value: this.viewModel.stats.defense },
-      { label: 'General', value: this.viewModel.stats.overall },
+      this.buildTeamRatingMetric(
+        'Ataque',
+        'ATTACK',
+        baseRatings,
+        effectiveRatings,
+        ratingDeltas,
+      ),
+      this.buildTeamRatingMetric(
+        'Mediocampo',
+        'MIDFIELD',
+        baseRatings,
+        effectiveRatings,
+        ratingDeltas,
+      ),
+      this.buildTeamRatingMetric(
+        'Defensa',
+        'DEFENSE',
+        baseRatings,
+        effectiveRatings,
+        ratingDeltas,
+      ),
+      this.buildTeamRatingMetric(
+        'General',
+        'OVERALL',
+        baseRatings,
+        effectiveRatings,
+        ratingDeltas,
+      ),
     ];
   }
 
@@ -128,5 +158,31 @@ export class CoachingPageComponent implements OnInit {
 
   onResetTactics(): void {
     this.coachingService.resetTactics();
+  }
+
+  private buildTeamRatingMetric(
+    label: string,
+    metric: string,
+    baseRatings: { metric: string; value: number }[],
+    effectiveRatings: { metric: string; value: number }[],
+    ratingDeltas: { metric: string; totalDelta: number }[],
+  ): TeamRatingMetric {
+    const baseValue =
+      baseRatings.find((rating) => rating.metric === metric)?.value ?? 0;
+
+    const effectiveValue =
+      effectiveRatings.find((rating) => rating.metric === metric)?.value ??
+      baseValue;
+
+    const delta =
+      ratingDeltas.find((ratingDelta) => ratingDelta.metric === metric)
+        ?.totalDelta ?? 0;
+
+    return {
+      label,
+      value: effectiveValue,
+      baseValue,
+      delta,
+    };
   }
 }

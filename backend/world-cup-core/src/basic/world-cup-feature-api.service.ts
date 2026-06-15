@@ -15,6 +15,7 @@ import { LanguageEnum } from "./model/language.enum";
 import { WorldCupApiService } from "./world-cup-api.service";
 
 import type { JourneyApiResponse } from "../world-cup/services/model/journey-service.interface";
+import type { MatchApiItem } from "../world-cup/services/model/matches-service.interface";
 
 @Injectable()
 export class WorldCupFeatureApiService extends AbstractBaseService {
@@ -127,6 +128,13 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
     );
   }
 
+  public async getCurrentMatches(stage?: string, lang?: string): Promise<MatchApiItem[]> {
+    return this.getEndpointData<MatchApiItem[]>('/world-cup/current/matches', {
+      stage,
+      lang: this.resolveLang(lang),
+    });
+  }
+
   public async getTeamCoaches<T = unknown>(teamId: string): Promise<T> {
     return this.getEndpointData<T>('/teams/coaches', {
       teamId,
@@ -199,5 +207,21 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
 
   public async getWorldCupPlayerStats<T = unknown>(worldCupId: string): Promise<T> {
     return this.getEndpointData<T>(`/world-cup/${worldCupId}/player-stats`);
+  }
+
+  public async getTeamRivals<T = unknown>(teamId: string): Promise<T> {
+    return this.getEndpointData<T>(`/teams/${teamId}/rivals`);
+  }
+
+  public async getCurrentWorldCupStats<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/world-cup/current/stats', {
+      lang: this.resolveLang(lang),
+    });
+  }
+
+  public async getCurrentWorldCupAwards<T = unknown>(lang?: string): Promise<T> {
+    return this.getEndpointData<T>('/world-cup/current/awards', {
+      lang: this.resolveLang(lang),
+    });
   }
 }
