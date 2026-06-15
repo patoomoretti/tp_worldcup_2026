@@ -71,7 +71,7 @@
         <div>
           <div class="coaching-current-lbl">Estrategia actual</div>
           <span class="badge coaching-pill">
-            {{ coachingData.currentStrategy }}
+            {{ getStrategyLabel(coachingData.currentStrategy) }}
           </span>
         </div>
 
@@ -97,7 +97,7 @@
               [value]="strategy.strategy"
               [selected]="strategy.strategy === viewModel.selectedStrategy"
             >
-              {{ strategy.strategy }}
+              {{ getStrategyLabel(strategy.strategy) }}
             </option>
           </select>
         </div>
@@ -147,14 +147,14 @@
             *ngIf="!viewModel.isSelectedFormationCompatible"
             class="coaching-compatibility-warning"
           >
-            Puede aplicar penalización en el rating.
+            Puede aplicar penalización en la valoración.
           </p>
         </div>
       </div>
     </article>
 
     <article class="coaching-panel">
-      <h3 class="coaching-panel-title">Rating del Equipo</h3>
+      <h3 class="coaching-panel-title">Valoración del equipo</h3>
 
       <div class="team-rating-chart">
         <div class="team-rating-column" *ngFor="let rating of teamRatingMetrics">
