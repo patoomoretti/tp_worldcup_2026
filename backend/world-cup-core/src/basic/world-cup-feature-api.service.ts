@@ -196,4 +196,8 @@ export class WorldCupFeatureApiService extends AbstractBaseService {
       lang: this.resolveLang(lang),
     });
   }
+
+  public async getWorldCupPlayerStats<T = unknown>(worldCupId: string): Promise<T> {
+    return this.getEndpointData<T>(`/world-cup/${worldCupId}/player-stats`);
+  }
 }

@@ -10,6 +10,7 @@ import type {
   HistoricalPodiumTeamItem,
   HistoricalWorldCupItem,
   WorldCupAwardApiItem,
+  WorldCupFullPlayerStatApiItem,
   WorldCupHistoryScreenModel,
   WorldCupMetadataApiItem,
   WorldCupPlayerStatApiItem,
@@ -64,14 +65,15 @@ export class WorldCupHistoryService extends AbstractBaseService {
 
       const worldCups = await Promise.all(
         endedWorldCups.map(async (wc) => {
-          const [stats, awards] = await Promise.all([
+          const [stats, awards, playerStats] = await Promise.all([
             this.worldCupFeatureApiService.getWorldCupStats<WorldCupStatsApiItem>(wc.worldCupId),
             this.worldCupFeatureApiService.getWorldCupAwards<WorldCupAwardApiItem[]>(
               wc.worldCupId,
               resolvedLang,
             ),
+            this.worldCupFeatureApiService.getWorldCupPlayerStats<WorldCupFullPlayerStatApiItem[]>(wc.worldCupId),
           ]);
-          return this.buildHistoricalItem(wc, stats, awards);
+          return this.buildHistoricalItem(wc, stats, awards, playerStats);
         }),
       );
 
@@ -92,6 +94,7 @@ export class WorldCupHistoryService extends AbstractBaseService {
     wc: WorldCupMetadataApiItem,
     stats: WorldCupStatsApiItem,
     awards: WorldCupAwardApiItem[],
+    playerStats: WorldCupFullPlayerStatApiItem[],
   ): HistoricalWorldCupItem {
     const fairPlayAward = awards.find((a) => a.code === 'FAIR_PLAY') ?? null;
     const topScorer = stats.topScorers?.[0] ?? null;
@@ -119,7 +122,7 @@ export class WorldCupHistoryService extends AbstractBaseService {
       topScorer: this.buildPlayerItem(topScorer),
       topAssist: this.buildPlayerItem(topAssist),
       fairPlay: this.buildFairPlayItem(fairPlayAward),
-      worstFairPlay: this.buildEmptyFairPlayItem(),
+      worstFairPlay: this.buildWorstFairPlayItem(playerStats),
     };
   }
 
@@ -161,6 +164,52 @@ export class WorldCupHistoryService extends AbstractBaseService {
     };
   }
 
+  private buildWorstFairPlayItem(playerStats: WorldCupFullPlayerStatApiItem[]): HistoricalFairPlayHighlightItem {
+    if (!playerStats?.length) {
+      return this.buildEmptyFairPlayItem();
+    }
+
+    const cardsByTeam = new Map<string, { teamId: string; teamName: string; yellowCards: number; redCards: number }>();
+    for (const player of playerStats) {
+      const existing = cardsByTeam.get(player.teamId);
+      if (existing) {
+        existing.yellowCards += player.yellowCards ?? 0;
+        existing.redCards += player.redCards ?? 0;
+      } else {
+        cardsByTeam.set(player.teamId, {
+          teamId: player.teamId,
+          teamName: player.teamName,
+          yellowCards: player.yellowCards ?? 0,
+          redCards: player.redCards ?? 0,
+        });
+      }
+    }
+
+    const teams = Array.from(cardsByTeam.values());
+    teams.sort((a, b) => {
+      const pointsA = a.yellowCards + a.redCards * 3;
+      const pointsB = b.yellowCards + b.redCards * 3;
+      return pointsB - pointsA || b.redCards - a.redCards || b.yellowCards - a.yellowCards;
+    });
+
+    const worst = teams[0];
+    if (!worst) {
+      return this.buildEmptyFairPlayItem();
+    }
+
+    return {
+      teamId: worst.teamId,
+      teamName: worst.teamName,
+      teamFlag: '',
+      fairPlayPoints: worst.yellowCards + worst.redCards * 3,
+      yellowCards: worst.yellowCards,
+      redCards: worst.redCards,
+      fairPlayRank: teams.length,
+      totalRankedTeams: teams.length,
+      hasData: true,
+    };
+  }
+
   private buildEmptyFairPlayItem(): HistoricalFairPlayHighlightItem {
     return {
       teamId: '',
@@ -176,7 +225,11 @@ export class WorldCupHistoryService extends AbstractBaseService {
   }
 
   private shortenWorldCupId(worldCupId: string): string {
+    const uuidStart = worldCupId.indexOf('-');
+    if (uuidStart !== -1) {
+      return worldCupId.slice(uuidStart - 8, uuidStart);
+    }
     const parts = worldCupId.split('_');
-    return parts.length >= 3 ? parts.slice(2).join('_') : worldCupId;
+    return parts.length >= 2 ? parts[parts.length - 1].slice(0, 8) : worldCupId.slice(0, 8);
   }
 }
