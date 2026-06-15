@@ -62,27 +62,32 @@ export class CoachingPageComponent implements OnInit {
       return null;
     }
 
+    const rawStrategy =
+      this.viewModel.selectedStrategy ||
+      this.viewModel.strategy?.strategy ||
+      this.viewModel.stats?.current_strategy ||
+      '--';
+
+    const rawFormation =
+      this.viewModel.selectedFormation ||
+      this.viewModel.formation?.formation ||
+      this.viewModel.stats?.current_formation ||
+      '--';
+
     return {
       coachName: this.viewModel.coach.name,
       coachNationality: this.viewModel.coach.nationality,
       coachAge: this.viewModel.coach.age
         ? this.viewModel.coach.age.toString()
         : '--',
-      coachProfile:
+      coachProfile: this.getCoachProfileLabel(
         this.viewModel.coach.profileLabel ?? this.viewModel.coach.profile,
+      ),
       coachProfileDescription:
         this.viewModel.coach.profileDescription ??
-        'Profile description pending from API.',
-      currentStrategy:
-        this.viewModel.selectedStrategy ||
-        this.viewModel.strategy?.strategy ||
-        this.viewModel.stats?.current_strategy ||
-        '--',
-      currentFormation:
-        this.viewModel.selectedFormation ||
-        this.viewModel.formation?.formation ||
-        this.viewModel.stats?.current_formation ||
-        '--',
+        'Descripción del perfil pendiente desde la API.',
+      currentStrategy: this.getStrategyLabel(rawStrategy),
+      currentFormation: rawFormation,
       attackRating: this.viewModel.stats?.attack?.toString() ?? '--',
       midfieldRating: this.viewModel.stats?.midfield?.toString() ?? '--',
       defenseRating: this.viewModel.stats?.defense?.toString() ?? '--',
@@ -144,6 +149,30 @@ export class CoachingPageComponent implements OnInit {
         ratingDeltas,
       ),
     ];
+  }
+
+  getStrategyLabel(strategy: string | null | undefined): string {
+    const strategyLabels: Record<string, string> = {
+      ATTACK: 'Ataque',
+      DEFENSE: 'Defensa',
+      PENALTIES: 'Penales',
+      COUNTER_ATTACK: 'Contraataque',
+      BALANCED: 'Equilibrada',
+      POSSESSION: 'Posesión',
+      AGGRESSIVE: 'Agresiva',
+    };
+
+    return strategy ? strategyLabels[strategy] ?? strategy : '--';
+  }
+
+  getCoachProfileLabel(profile: string | null | undefined): string {
+    const profileLabels: Record<string, string> = {
+      DEFENSIVE: 'Defensivo',
+      ATTACKING: 'Ofensivo',
+      BALANCED: 'Equilibrado',
+    };
+
+    return profile ? profileLabels[profile] ?? profile : '--';
   }
 
   onStrategyChange(event: Event): void {
