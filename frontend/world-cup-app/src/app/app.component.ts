@@ -43,7 +43,7 @@ export class AppComponent implements OnInit {
     "route.worldCup.simulate.subtitle":
       "Iniciar y monitorear simulación de la final",
     "route.worldCup.groups.title": "Fase de grupos",
-    "route.worldCup.groups.subtitle": "Pendiente de desarrollo por el alumno",
+    "route.worldCup.groups.subtitle": "Grilla completa de los grupos",
     "route.worldCup.journey.title": "Camino del equipo",
     "route.worldCup.journey.subtitle":
       "Recorrido partido a partido del equipo en el mundial",
