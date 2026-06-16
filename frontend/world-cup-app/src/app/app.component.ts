@@ -38,7 +38,7 @@ export class AppComponent implements OnInit {
     "route.myTeam.history.title": "Historia del Equipo",
     "route.myTeam.history.subtitle": "Títulos internacionales",
     "route.myTeam.rivals.title": "Rivales históricos",
-    "route.myTeam.rivals.subtitle": "Pendiente de desarrollo por el alumno",
+    "route.myTeam.rivals.subtitle": "Equipos que nos impulsan a superarnos",
     "route.worldCup.simulate.title": "Simular Final",
     "route.worldCup.simulate.subtitle":
       "Iniciar y monitorear simulación de la final",
