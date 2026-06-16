@@ -104,6 +104,9 @@
   color: var(--team-secondary);
 }
 
+.stat-card.yellow .stat-value { color: #f0b429; }
+.stat-card.red    .stat-value { color: #e53935; }
+
 .stat-label {
   font-size: 10px;
   color: var(--text-muted);
@@ -163,6 +166,12 @@
 }
 
 /* ── Tablas de líderes ── */
+.leaderboard-wrapper {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
 .leaderboard-table {
   width: 100%;
   border-collapse: collapse;
@@ -174,7 +183,7 @@
 }
 
 .leaderboard-table th {
-  padding: 6px 10px;
+  padding: 8px 10px;
   text-align: left;
   font-size: 10px;
   font-weight: 700;
@@ -261,4 +270,29 @@
   font-size: 12px;
   color: var(--text-muted);
   font-style: italic;
+}
+
+.leaderboard-table tbody tr:first-child td {
+  font-size: 14.5px;
+  padding: 10px 10px;
+}
+
+.leaderboard-table tbody tr:first-child td.rank {
+  font-size: 16px;
+}
+
+.awards-grid .award-card:first-child {
+  padding: 12px 14px;
+}
+
+.awards-grid .award-card:first-child .award-icon {
+  font-size: 26px;
+}
+
+.awards-grid .award-card:first-child .award-winner {
+  font-size: 15px;
+}
+
+.awards-grid .award-card:first-child .award-title {
+  font-size: 11px;
 }
