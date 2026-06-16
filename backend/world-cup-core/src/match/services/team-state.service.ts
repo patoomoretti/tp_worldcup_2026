@@ -10,17 +10,17 @@ export class TeamStateService {
     private readonly adminService: AdminService,
   ) {}
 
-  private addEnergyLabel(players: any[]): any[] { // any: estructura dinamica de la WorldCupAPI
+  private addEnergyLabel(players: any[]): any[] {
     return (players || []).map(p => ({
       ...p,
       energyLabel: p.energy > 70 ? 'Alto' : p.energy >= 40 ? 'Medio' : 'Bajo',
     }));
   }
 
-  public async getTeamState(): Promise<any> { // any: respuesta dinamica de la WorldCupAPI
+  public async getTeamState(): Promise<any> {
     try {
       const lang = this.adminService.getCurrentLang();
-      const raw: any = await this.worldCupApiService.get('/match/current/squad', { lang }); // any: tipo generico del WorldCupApiService
+      const raw: any = await this.worldCupApiService.get('/match/current/squad', { lang });
       const response = raw.data;
 
       response.team.onField = this.addEnergyLabel(response.team.onField);

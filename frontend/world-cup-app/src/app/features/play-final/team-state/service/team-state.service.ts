@@ -4,11 +4,12 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { TeamStateApiResponse } from '../model/team-state-api.interface';
 import { TeamStateViewModel } from '../model/team-state-view-model.interface';
+import { environment } from 'src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class TeamStateService {
 
-  private readonly baseUrl = 'http://localhost:4101/worldCupCore';
+  private readonly baseUrl = environment.coreServiceUrl;
 
   constructor(private readonly http: HttpClient) {}
 

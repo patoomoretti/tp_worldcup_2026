@@ -1,72 +1,7 @@
-.card {
-  padding: 20px;
-}
-
-.card-header {
-  margin-bottom: 20px;
-}
-
-.card-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
 .match-info {
   margin-bottom: 20px;
 }
 
-.match-info h2,
-.match-info h3 {
-  margin: 5px 0;
-}
-
-.teams-container {
-  display: flex;
-  gap: 60px;
-  align-items: flex-start;
-}
-
-.team-panel {
-  flex: 1;
-  padding: 30px;
-  border: 1px solid #b0bec5;
-  border-radius: 8px;
-}
-
-.team-panel h2 {
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.team-panel h4 {
-  margin-top: 20px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 4px;
-}
-
-.team-panel p {
-  margin: 6px 0;
-}
-
-.team-panel ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-}
-
-.team-panel li {
-  padding: 4px 0;
-}
-
-.team-panel footer,
-.team-panel .substitutions {
-  margin-top: 15px;
-  font-weight: 600;
-}
-
-hr {
-  margin: 20px 0;
-  border: none;
-  border-top: 1px solid #e5e5e5;
+.squad-state-grid {
+  gap: 200px;
 }

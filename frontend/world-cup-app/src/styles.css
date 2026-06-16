@@ -971,7 +971,7 @@
     .pr-energy { font-size: 10px; color: var(--text-muted); }
     .tactical-bars { display: flex; gap: 8px; margin-bottom: 12px; }
     .tac-bar { flex: 1; background: var(--bg-card-hover); border-radius: 8px; padding: 8px 10px; text-align: center; }
-    .tac-val { font-size: 16px; font-weight: 800; color: var(--team-primary); }
+    .tac-val { font-size: 16px; font-weight: 800; color: var(--text-primary); }
     .tac-lbl { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
 
     @media (max-width: 960px) {
