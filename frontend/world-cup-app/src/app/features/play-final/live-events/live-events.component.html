@@ -1,9 +1,11 @@
-<section class="card">
+<section>
   <div class="card-header">
     <span class="card-title">Eventos en vivo</span>
   </div>
-  <p>Aca veremos lo mejor del partido</p>
+
+  <p>Acá veremos lo mejor del partido</p>
 </section>
+
 <div
   style="
     padding: 15px;
@@ -16,6 +18,7 @@
   <h3 style="color: #ff0000; margin-top: 0; padding-bottom: 5px">
     Eventos en vivo
   </h3>
+
   <div
     *ngIf="eventosEnVivo.length === 0"
     style="
@@ -38,7 +41,9 @@
       padding: 10px;
     "
   >
-    <strong style="color: #000000">Minuto {{ unEvento.minuto }}' - </strong>
+    <strong style="color: #000000">
+      Minuto {{ unEvento.minuto }}' -
+    </strong>
 
     <span
       style="
@@ -50,18 +55,11 @@
         margin-right: 5px;
       "
     >
-      {{ unEvento }}
+      {{ unEvento.tipo }}
     </span>
-    <span style="color: #333333"> Accion en vivo </span>
-  </div>
 
-  <h2
-    style="
-      color: #ff0000;
-      border-bottom: 3px solid #000000;
-      padding-bottom: 5px;
-    "
-  >
-    Eventos en Vivo
-  </h2>
+    <span style="color: #333333">
+      {{ unEvento.descripcion }}
+    </span>
+  </div>
 </div>

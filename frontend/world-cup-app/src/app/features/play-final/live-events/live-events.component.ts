@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { LiveEventsService } from "./service/live-events.service";
+
 @Component({
   selector: "app-live-events-page",
   standalone: false,
@@ -14,10 +15,13 @@ export class LiveEventsPageComponent implements OnInit {
   ngOnInit() {
     this.liveEventsService.obtenerEventosGeniales().subscribe({
       next: (respuesta) => {
-        this.eventosEnVivo = respuesta.data;
+        this.eventosEnVivo = Array.isArray(respuesta)
+          ? respuesta
+          : respuesta.data ?? [];
       },
       error: (error) => {
         console.error("Error al traer eventos:", error);
+        this.eventosEnVivo = [];
       },
     });
   }
