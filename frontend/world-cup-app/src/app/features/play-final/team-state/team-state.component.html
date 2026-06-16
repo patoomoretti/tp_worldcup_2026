@@ -3,19 +3,13 @@
     <span class="card-title">Estado del Equipo</span>
   </header>
 
-  <div *ngIf="vm.loading">
-    Cargando...
-  </div>
-
-  <div *ngIf="vm.errorMessage">
-    {{ vm.errorMessage }}
-  </div>
+  <div *ngIf="vm.loading">Cargando...</div>
+  <div *ngIf="vm.errorMessage">{{ vm.errorMessage }}</div>
 
   <main *ngIf="!vm.loading && !vm.errorMessage">
 
     <section *ngIf="vm.data && !vm.showNoFinalState; else noMatch">
 
-      <!-- INFORMACIÓN GENERAL -->
       <article class="match-info">
         <h2>Minuto {{ vm.data.minute }}' - Turno {{ vm.data.turn }}</h2>
         <h3>Marcador: {{ vm.data.score }}</h3>
@@ -23,151 +17,115 @@
 
       <hr>
 
-      <!-- EQUIPOS -->
-      <section class="teams-container">
+      <div class="squad-state-grid">
 
-        <!-- MI EQUIPO -->
-        <article class="team-panel">
+        <article>
+          <div class="squad-header">
+            <div>
+              <p class="squad-team-name">{{ vm.data.team.name }}</p>
+              <p class="squad-meta">{{ vm.data.team.formation }} | {{ vm.data.team.strategy }}</p>
+              <p class="squad-meta">DT: {{ vm.data.team.coachName }} ({{ vm.data.team.coachProfile }})</p>
+            </div>
+          </div>
 
-          <header>
-            <h2>{{ vm.data.team.flag }} {{ vm.data.team.name }}</h2>
-            <p>
-              Formación: {{ vm.data.team.formation }}
-              |
-              Estrategia: {{ vm.data.team.strategy }}
-            </p>
-            <p>
-              DT: {{ vm.data.team.coachName }}
-              ({{ vm.data.team.coachProfile }})
-            </p>
-          </header>
+          <div class="tactical-bars">
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.team.tacticalBreakdown.effectiveTeamLine.attack }}</div>
+              <div class="tac-lbl">Ataque</div>
+            </div>
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.team.tacticalBreakdown.effectiveTeamLine.defense }}</div>
+              <div class="tac-lbl">Defensa</div>
+            </div>
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.team.tacticalBreakdown.effectiveTeamLine.midfield }}</div>
+              <div class="tac-lbl">Medio</div>
+            </div>
+          </div>
 
-          <section>
-            <h4>Tácticas</h4>
+          <p class="squad-section-lbl">Titulares</p>
+          <div class="player-rows">
+            <div class="pr" *ngFor="let p of vm.data.team.onField">
+              <span class="pr-shirt">{{ p.shirtNumber }}</span>
+              <span class="pos-tag pos-{{ p.position }}">{{ p.position }}</span>
+              <span class="pr-name">{{ p.name }}</span>
+              <span class="pr-energy">{{ p.energyLabel }}</span>
+            </div>
+          </div>
 
-            <p>
-              Ataque:
-              {{ vm.data.team.tacticalBreakdown.effectiveTeamLine.attack }}
-            </p>
+          <p class="squad-section-lbl">Suplentes</p>
+          <div class="player-rows">
+            <div class="pr pr-bench" *ngFor="let p of vm.data.team.bench">
+              <span class="pr-shirt">{{ p.shirtNumber }}</span>
+              <span class="pos-tag pos-{{ p.position }}">{{ p.position }}</span>
+              <span class="pr-name">{{ p.name }}</span>
+              <span class="pr-energy">{{ p.energyLabel }}</span>
+            </div>
+          </div>
 
-            <p>
-              Defensa:
-              {{ vm.data.team.tacticalBreakdown.effectiveTeamLine.defense }}
-            </p>
-
-            <p>
-              Medio:
-              {{ vm.data.team.tacticalBreakdown.effectiveTeamLine.midfield }}
-            </p>
-          </section>
-
-          <section>
-            <h4>Titulares</h4>
-
-            <ul>
-              <li *ngFor="let p of vm.data.team.onField">
-                {{ p.shirtNumber }}
-                - {{ p.name }}
-                ({{ p.position }})
-                - Energía: {{ p.energyLabel }}
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h4>Suplentes</h4>
-
-            <ul>
-              <li *ngFor="let p of vm.data.team.bench">
-                {{ p.shirtNumber }}
-                - {{ p.name }}
-                ({{ p.position }})
-                - Energía: {{ p.energyLabel }}
-              </li>
-            </ul>
-          </section>
-
-          <footer>
-            Cambios:
-            {{ vm.data.team.substitutionsUsed }}/{{ vm.data.team.maxSubstitutions }}
-          </footer>
-
+          <p class="squad-meta" style="margin-top: 10px;">
+            Cambios: {{ vm.data.team.substitutionsUsed }}/{{ vm.data.team.maxSubstitutions }}
+          </p>
         </article>
 
-        <!-- RIVAL -->
-        <article class="team-panel">
+        <article>
+          <div class="squad-header">
+            <div>
+              <p class="squad-team-name">{{ vm.data.opponent.name }}</p>
+              <p class="squad-meta">{{ vm.data.opponent.formation }} | {{ vm.data.opponent.strategy }}</p>
+              <p class="squad-meta">DT: {{ vm.data.opponent.coachName }} ({{ vm.data.opponent.coachProfile }})</p>
+            </div>
+          </div>
 
-          <header>
-            <h2>{{ vm.data.opponent.flag }} {{ vm.data.opponent.name }}</h2>
-            <p>
-              Formación: {{ vm.data.opponent.formation }}
-              |
-              Estrategia: {{ vm.data.opponent.strategy }}
-            </p>
-            <p>
-              DT: {{ vm.data.opponent.coachName }}
-              ({{ vm.data.opponent.coachProfile }})
-            </p>
-          </header>
+          <div class="tactical-bars">
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.attack }}</div>
+              <div class="tac-lbl">Ataque</div>
+            </div>
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.defense }}</div>
+              <div class="tac-lbl">Defensa</div>
+            </div>
+            <div class="tac-bar">
+              <div class="tac-val">{{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.midfield }}</div>
+              <div class="tac-lbl">Medio</div>
+            </div>
+          </div>
 
-          <section>
-            <h4>Tácticas</h4>
+          <p class="squad-section-lbl">Titulares</p>
+          <div class="player-rows">
+            <div class="pr" *ngFor="let p of vm.data.opponent.onField">
+              <span class="pr-shirt">{{ p.shirtNumber }}</span>
+              <span class="pos-tag pos-{{ p.position }}">{{ p.position }}</span>
+              <span class="pr-name">{{ p.name }}</span>
+              <span class="pr-energy">{{ p.energyLabel }}</span>
+            </div>
+          </div>
 
-            <p>
-              Ataque:
-              {{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.attack }}
-            </p>
+          <p class="squad-section-lbl">Suplentes</p>
+          <div class="player-rows">
+            <div class="pr pr-bench" *ngFor="let p of vm.data.opponent.bench">
+              <span class="pr-shirt">{{ p.shirtNumber }}</span>
+              <span class="pos-tag pos-{{ p.position }}">{{ p.position }}</span>
+              <span class="pr-name">{{ p.name }}</span>
+              <span class="pr-energy">{{ p.energyLabel }}</span>
+            </div>
+          </div>
 
-            <p>
-              Defensa:
-              {{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.defense }}
-            </p>
-
-            <p>
-              Medio:
-              {{ vm.data.opponent.tacticalBreakdown.effectiveTeamLine.midfield }}
-            </p>
-          </section>
-
-          <section>
-            <h4>Titulares</h4>
-
-            <ul>
-              <li *ngFor="let p of vm.data.opponent.onField">
-                {{ p.shirtNumber }}
-                - {{ p.name }}
-                ({{ p.position }})
-                - Energía: {{ p.energyLabel }}
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h4>Suplentes</h4>
-
-            <ul>
-              <li *ngFor="let p of vm.data.opponent.bench">
-                {{ p.shirtNumber }}
-                - {{ p.name }}
-                ({{ p.position }})
-                - Energía: {{ p.energyLabel }}
-              </li>
-            </ul>
-          </section>
-
-          <footer>
-            Cambios:
-            {{ vm.data.opponent.substitutionsUsed }}/{{ vm.data.opponent.maxSubstitutions }}
-          </footer>
-
+          <p class="squad-meta" style="margin-top: 10px;">
+            Cambios: {{ vm.data.opponent.substitutionsUsed }}/{{ vm.data.opponent.maxSubstitutions }}
+          </p>
         </article>
 
-      </section>
+      </div>
 
     </section>
 
     <ng-template #noMatch>
-      <p>No hay final activa.</p>
+      <div class="empty-state">
+        <p class="empty-icon">⚽</p>
+        <p>No hay final activa.</p>
+      </div>
     </ng-template>
 
   </main>
