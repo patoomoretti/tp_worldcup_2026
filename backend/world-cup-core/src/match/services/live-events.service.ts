@@ -2,42 +2,32 @@ import { Injectable } from "@nestjs/common";
 
 @Injectable()
 export class LiveEventsService {
-  
   obtenerEventosHardcodeados() {
-    const partidosFalsos = [
+    return [
       {
         id: 1,
-        grupo: 'A',
-        equipoLocal: 'Argentina',
-        equipoVisitante: 'Francia',
-        golesLocal: 2,
-        golesVisitante: 1,
-        minuto: 74
+        tipo: "GOL",
+        minuto: 12,
+        descripcion: "Golazo de Messi de tiro libre!",
       },
-      { 
+      {
         id: 2,
-        grupo: 'C',
-        equipoLocal: 'Brasil',
-        equipoVisitante: 'Alemania',
-        golesLocal: 0,
-        golesVisitante: 0,
-        minuto: 15
+        tipo: "TARJETA_ROJA",
+        minuto: 30,
+        descripcion: "Tarjeta roja para De Paul",
       },
       {
         id: 3,
-        grupo: 'B',
-        equipoLocal: 'España',
-        equipoVisitante: 'Italia',
-        golesLocal: 1,
-        golesVisitante: 2,
-        minuto: 88
-      }
+        tipo: "GOL",
+        minuto: 43,
+        descripcion: "Gol de Lautaro Martinez de cabeza",
+      },
+      {
+        id: 4,
+        tipo: "TARJETA_AMARILLA",
+        minuto: 55,
+        descripcion: "Tarjeta amarilla para Dibu Martinez",
+      },
     ];
-
-    return partidosFalsos;
-  }
-
-  async obtenerEventosReal() {
-    return this.obtenerEventosHardcodeados();
   }
 }
