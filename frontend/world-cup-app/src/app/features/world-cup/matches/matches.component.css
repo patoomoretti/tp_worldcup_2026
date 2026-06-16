@@ -4,6 +4,14 @@
   padding: 0;
 }
 
+.match-grid li {
+  display: flex;
+}
+
+.match-card {
+  flex: 1;
+}
+
 .match-flag {
   margin-right: 5px;
   font-size: 16px;

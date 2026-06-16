@@ -41,12 +41,12 @@
           <span class="stat-value">{{ pageState.avgGoalsPerMatch | number:'1.1-2' }}</span>
           <span class="stat-label">Promedio por partido</span>
         </article>
-        <article class="stat-card">
+        <article class="stat-card yellow">
           <span class="stat-icon">🟨</span>
           <span class="stat-value">{{ pageState.totalYellowCards }}</span>
           <span class="stat-label">Tarjetas amarillas</span>
         </article>
-        <article class="stat-card">
+        <article class="stat-card red">
           <span class="stat-icon">🟥</span>
           <span class="stat-value">{{ pageState.totalRedCards }}</span>
           <span class="stat-label">Tarjetas rojas</span>
@@ -71,47 +71,51 @@
     <!-- Top Goleadores -->
     <section class="stats-section" *ngIf="pageState.topScorers.length > 0">
       <h2 class="section-title">👟 Top Goleadores</h2>
-      <table class="leaderboard-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Jugador</th>
-            <th>Equipo</th>
-            <th>Goles</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let scorer of pageState.topScorers">
-            <td class="rank">{{ scorer.rank }}</td>
-            <td class="player-name">{{ scorer.playerName }}</td>
-            <td class="team-name">{{ scorer.teamName }}</td>
-            <td class="value">{{ scorer.value }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="leaderboard-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jugador</th>
+              <th>Equipo</th>
+              <th>Goles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let scorer of pageState.topScorers">
+              <td class="rank">{{ scorer.rank }}</td>
+              <td class="player-name">{{ scorer.playerName }}</td>
+              <td class="team-name">{{ scorer.teamName }}</td>
+              <td class="value">{{ scorer.value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Top Asistentes -->
     <section class="stats-section" *ngIf="pageState.topAssists.length > 0">
       <h2 class="section-title">🎯 Top Asistentes</h2>
-      <table class="leaderboard-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Jugador</th>
-            <th>Equipo</th>
-            <th>Asistencias</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let assist of pageState.topAssists">
-            <td class="rank">{{ assist.rank }}</td>
-            <td class="player-name">{{ assist.playerName }}</td>
-            <td class="team-name">{{ assist.teamName }}</td>
-            <td class="value">{{ assist.value }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="leaderboard-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jugador</th>
+              <th>Equipo</th>
+              <th>Asistencias</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let assist of pageState.topAssists">
+              <td class="rank">{{ assist.rank }}</td>
+              <td class="player-name">{{ assist.playerName }}</td>
+              <td class="team-name">{{ assist.teamName }}</td>
+              <td class="value">{{ assist.value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Premios Individuales -->

@@ -22,12 +22,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let team of grupo.teams; let i = index" [class.my-team-highlight]="team.isMyTeam">
+            <tr *ngFor="let team of grupo.teams; let i = index">
               <td>{{ i + 1 }}</td>
               <td class="team-name">
                 {{ team.teamName }} <span class="team-code">[{{ team.teamId | uppercase }}]</span>
-                <span *ngIf="team.isMyTeam" class="my-team-label"> (Mi Equipo)</span>
-              </td>
+                </td>
               <td>{{ team.played }}</td>
               <td>{{ team.wins }}</td>
               <td>{{ team.draws }}</td>
@@ -38,4 +37,6 @@
         </table>
       </div>
 
-    </div> </div> </div>
+    </div> 
+  </div> 
+</div>
